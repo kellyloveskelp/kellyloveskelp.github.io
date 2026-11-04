@@ -1,0 +1,12 @@
+# Re-renders posts only when source changes
+freeze: auto
+
+# Banner style title box
+title-block-banner: true
+
+# Author info to apply to all posts
+author:
+    - name: Kelly Morgan
+      url: https://kellyloveskelp.github.io
+      affiliation: Master of Environmental Data Science @ The Bren School
+      affiliation-url: https://ucsb-meds.github.io/

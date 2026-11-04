@@ -4,14 +4,14 @@
     "href": "about.html",
     "title": "About",
     "section": "",
-    "text": "About this site"
+    "text": "More to come soon!"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Kelly Morgan",
     "section": "",
-    "text": "My name’s Kelly and I love kelp!\nGrowing up in California, Kelly spent her childhood diving in giant kelp forests and sailing around the Channel Islands. These formative experiences inspired her to pursue Integrative Biology and Marine Science as an undergraduate at the University of California, Berkeley, where she worked with the Martin Fish Speciation Lab. Following graduation, she continued to sail internationally, conducting research in physical and chemical oceanography, tropical island marine ecology, and pelagic population genetics.\nKelly’s professional journey brought her to the East Coast, where she worked as a shellfish farmer and charter captain. She was one of seven apprentices in the second cohort to complete an aquaculture trade apprenticeship through the Maine Department of Labor. She particularly valued the opportunity to educate visitors about the benefits of regenerative seafood production.\nDuring her time on the East Coast, Kelly earned a graduate certificate in Geospatial Science from the University of New Hampshire. As a geospatial scientist, she applied machine learning techniques to analyze aerial imagery of near-shore environments and supported decision-makers in coastal resource management. At Bren, she seeks to further develop her expertise in software engineering and remote sensing to advance innovative solutions for the blue economy.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
+    "text": "My name’s Kelly and I love kelp!\nGrowing up in California, Kelly spent her childhood diving in giant kelp forests and sailing around the Channel Islands. These formative experiences inspired her to pursue Integrative Biology and Marine Science as an undergraduate at the University of California, Berkeley, where she researched with kelp abundance in the Monterey Bay Area using Reef Check California data. Following graduation, she continued to sail internationally, conducting research in physical and chemical oceanography, tropical island marine ecology, and pelagic population genetics.\nKelly’s professional journey brought her to the East Coast, where she worked as a shellfish farmer and charter captain. She was one of seven apprentices in the second cohort to complete an aquaculture trade apprenticeship through the Maine Department of Labor. She particularly valued the opportunity to educate visitors about the benefits of regenerative seafood production.\nDuring her time on the East Coast, Kelly earned a graduate certificate in Geospatial Science from the University of New Hampshire. As a geospatial scientist, she applied machine learning techniques to analyze aerial imagery of near-shore environments and supported decision-makers in coastal resource management. At Bren, she seeks to further develop her expertise in software engineering and remote sensing to advance innovative solutions for the blue economy.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
   },
   {
     "objectID": "index.html#my-names-kelly-and-i-love-kelp",
@@ -19,5 +19,33 @@
     "title": "Kelly Morgan",
     "section": "",
     "text": "Growing up in California, Kelly spent her childhood diving in giant kelp forests and sailing around the Channel Islands. These formative experiences inspired her to pursue Integrative Biology and Marine Science as an undergraduate at the University of California, Berkeley, where she worked with the Martin Fish Speciation Lab. Following graduation, she continued to sail internationally, conducting research in physical and chemical oceanography, tropical island marine ecology, and pelagic population genetics.\nKelly’s professional journey brought her to the East Coast, where she worked as a shellfish farmer and charter captain. She was one of seven apprentices in the second cohort to complete an aquaculture trade apprenticeship through the Maine Department of Labor. She particularly valued the opportunity to educate visitors about the benefits of regenerative seafood production.\nDuring her time on the East Coast, Kelly earned a graduate certificate in Geospatial Science from the University of New Hampshire. As a geospatial scientist, she applied machine learning techniques to analyze aerial imagery of near-shore environments and supported decision-makers in coastal resource management. At Bren, she seeks to further develop her expertise in software engineering and remote sensing to advance innovative solutions for the blue economy.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
+  },
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "My Go-to’s",
+    "section": "",
+    "text": "More to come soon!"
+  },
+  {
+    "objectID": "posts.html",
+    "href": "posts.html",
+    "title": "My Blog",
+    "section": "",
+    "text": "My First Five Weeks in the Bren MEDS Program\n\n\n\nQuarto\n\nR\n\nMEDS\n\nGeospatial\n\n\n\nMEDS cirriculum includes career development workshops where we generate GitHub websites and blog posts like this one!\n\n\n\n\n\nNov 1, 2026\n\n\nKelly Morgan\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/2026-01-11-meds-update/index.html",
+    "href": "posts/2026-01-11-meds-update/index.html",
+    "title": "My First Five Weeks in the Bren MEDS Program",
+    "section": "",
+    "text": "This past August, I began a Masters in Environmental Data Science at the Bren School of Environmental Science and Management, University of California, Santa Barbara.\nThe first six weeks of the program entailed summer “boot camp”, in which we refreshed ourselves on some basic algebra, common calculus, and raced one another on typing test games. Lunch breaks were an hour long, we walked to the beach after class, and not one teacher assigned homework! What bliss.\nFall semester was not so kind…"
+  },
+  {
+    "objectID": "posts/2026-01-11-meds-update/index.html#footnotes",
+    "href": "posts/2026-01-11-meds-update/index.html#footnotes",
+    "title": "My First Five Weeks in the Bren MEDS Program",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nFootnote text.↩︎\ninsert test here↩︎"
   }
 ]

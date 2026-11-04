@@ -1,0 +1,35 @@
+---
+title: "My First Five Weeks in the Bren MEDS Program"
+description: "MEDS cirriculum includes career development workshops where we generate GitHub websites and blog posts like this one!"
+author:
+    - name: Kelly Morgan
+      url: https://kellyloveskelp.github.io
+      affiliation: Master of Environmental Data Science @ The Bren School
+      affiliation-url: https://ucsb-meds.github.io/
+date: 11-01-2026
+categories: [Quarto, R, MEDS, Geospatial] 
+bibliography: references.bib
+citation: 
+    url: https://kellyloveskelp.github.io/post/2026-01-11-meds-update/
+image: ../images/kelp-repo-teal-beige.png
+draft: false
+---
+
+
+This past August, I began a Masters in Environmental Data Science at the Bren School of Environmental Science and Management, University of California, Santa Barbara. 
+
+The first six weeks of the program entailed summer "boot camp", in which we refreshed ourselves on some basic algebra, common calculus, and raced one another on typing test games. Lunch breaks were an hour long, we walked to the beach after class, and not one teacher assigned homework! What bliss.
+
+Fall semester was not so kind...
+
+### Method 1 to add footnote
+
+I am going to insert a footnote here[^1].
+
+[^1]: Footnote text. 
+
+### Method 2, Inline
+
+I am going to insert a footnote here^[insert test here].
+
+This was explored in previous work [@csik2021].

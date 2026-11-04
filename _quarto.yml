@@ -5,17 +5,29 @@ project:
 website:
   title: "Kelly Morgan"
   navbar:
-    left:
+      title: false # override printing your website `title` (e.g. "Sam Csik" on line 6) in the top left corner of your navbar
+      logo: /docs/images/kelp-repo-teal-beige.png
+      logo-alt: "KLK Ventures, LLC"
+      right:
       - href: index.qmd
         text: Home
       - href: about.qmd
         text: About Me
       - href: resources.qmd
         text: Resources
+      - href: posts.qmd
+        text: Blog Posts
+  page-footer:
+    background: light # or `dark` or omit this option altogether (footer color will match page body color)
+    left: Copyright 2026, Kelly Morgan
+    right: This website is built with [{{< fa brands github title="GitHub octocat logo" >}}](https://github.com/kellyloveskelp/kellyloveskelp.github.io){target=_blank}, [{{< fa brands r-project title="R Project" >}}](https://www.r-project.org/about.html){target=_blank} and [Quarto](https://quarto.org/){target=_blank}
+
+        
 
 format:
   html:
-    theme: superhero
+    theme: styles.scss
+    mainfont: Space Grotesk
     css: styles.css
     toc: true
     page-layout: full
