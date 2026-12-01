@@ -1,6 +1,6 @@
 ---
 title: Kelly Morgan
-image: images/boat_grundens1.jpeg
+image: images/bren_headshot1.jpeg
 about: 
   template: trestles
   image-width: 15em
@@ -19,7 +19,7 @@ about:
       target: _blank_
 ---
 
-### My name's Kelly and I love kelp!
+### Hey there, my name's Kelly!
 
 Growing up in California, Kelly spent her childhood diving in giant kelp forests and sailing around the Channel Islands. These formative experiences inspired her to pursue Integrative Biology and Marine Science as an undergraduate at the University of California, Berkeley, where she researched with kelp abundance in the Monterey Bay Area using Reef Check California data. Following graduation, she continued to sail internationally, conducting research in physical and chemical oceanography, tropical island marine ecology, and pelagic population genetics.
 
