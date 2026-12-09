@@ -1,0 +1,225 @@
+---
+title: "Identifying Aquaculture Opportunity Zones off the US West Coast"
+subtitle: "Using Sea Surface Temperature (SST), Bathymetry, and Exclusive Economic Zone (EEZ) data"
+date: 12-01-2026
+categories: [MEDS, Quarto, R, Geospatial] 
+bibliography: references.bib
+citation: 
+    url: https://kellyloveskelp.github.io/post/2026-01-11-meds-update/
+image: ../images/kelp-repo-teal-beige.png
+draft: false
+format:
+    html:
+        code-fold: true
+        code-summary: "Show code" # "Show code" toggle button
+execute:
+  message: false
+  warning: false
+---
+# Research Question: Based on sea Surface Temperature (SST) and ocean floor bathymetry, where are the best Exclusive Economic Zones (EEZ) to site aquaculture operations off the US West Coast?
+
+Introduction to Aquaculture in the US
+
+
+## About the Data
+
+#### Daily Global 5km Satellite Sea Surface Temperature Anomaly
+
+#### General Bathymetric Chart of the Oceans (GEBCO) Gridded Bathymetry Data
+
+## Data Analysis
+
+**Highlights**
+- Stack SST rasters into a `SpatRaster` object and compute the average across rasters
+- Crop and resample depth raster to match the extent and resolution of SST raster
+- Design and apply a reclassification function to set minimum and maximum temperature and depth threshholds for specific species
+- Visualize the total opportunity area in each EEZ for specific aquaculture species
+
+#### Load libraries
+```{r}
+# Load libraries
+library(here)
+library(sf)          # vector handling
+library(terra)       # raster handling
+library(tmap)        # map making
+library(tidyverse)   # general data handling
+library(viridisLite) # color palettes
+library(kableExtra)  # table formatting
+```
+
+#### Import the data
+```{r}
+# Import EEZ data and depth.tif
+eez <- st_read(here("posts", "2026-02-12-eds223-aquaculture-analysis", "data", "wc_regions_clean.shp"))
+
+depth <- rast(here("posts", "2026-02-12-eds223-aquaculture-analysis", "data", "depth.tif"))
+```
+
+```{r}
+# Import SST and create raster stack
+
+# Set directory for folder
+sst_dir <- here::here("posts", "2026-02-12-eds223-aquaculture-analysis", "data", "sst")
+
+# Create a list of all images that have the extension .tif and contain the word band
+sst_rasters <- list.files(sst_dir,
+                             pattern = glob2rx("*sst*.tif$"),
+                             full.names = TRUE)
+
+# Create a raster stack
+sst_stack <- rast(sst_rasters) |> 
+    terra::project("EPSG:4326") # Fix each raster's CRS
+    # This was giving me trouble when I tried to stack sst and depth, so fixed here
+
+```
+
+Note about stacking rasters into SpatRaster.
+
+Check all CRS's match for data processing.
+```{r}
+# Check CRS's !
+if((st_crs(crs(depth)) == st_crs(crs(sst_stack))) & (st_crs(crs(depth)) == st_crs(crs(eez))) & (st_crs(crs(eez)) == st_crs(crs(sst_stack)))){
+    print("CRS's match!")
+  }else{
+    print("CRS's DO NOT match!")
+    st_crs(crs(eez))$epsg
+    st_crs(crs(depth))$epsg
+    st_crs(crs(sst_stack))$epsg
+}
+```
+
+```{r}
+# Find average SST and convert from Kelvin to Celsius
+avg_sst <- mean(sst_stack, na.rm = TRUE) - 273.15
+```
+
+```{r}
+# Crop and resample depth raster to match SST raster
+depth_crop_resamp <- depth |> 
+    crop(avg_sst) |> 
+    resample(avg_sst, method = "bilinear")
+```
+
+```{r}
+# Check that the depth and SST match in resolution, extent, and CRS's by stacking!
+print(paste("Do CRS's match?", crs(depth_crop_resamp) == crs(avg_sst)))
+# avg_sst_depth <- rast(c(avg_sst, depth_crop_resamp))
+```
+
+## Oyster Reclassification, Masking, and Mapping Function
+
+```{r}
+aq_opportunity_zones <- function(species, sst_min, sst_max, depth_min, depth_max){
+
+    # SST Reclassification Matrix
+
+    sst_rcl <- matrix(c(-Inf, sst_min, NA, # values -Inf to min = 0
+                        sst_min, sst_max, 1,  # values min to max = 1
+                        sst_max, Inf, NA), # values max to Inf = 0
+                        ncol = 3, byrow = TRUE)
+
+    # Depth Reclassification Matrix
+
+    depth_rcl <- matrix(c(-Inf, depth_min, NA, # values -Inf to min = 0
+                        depth_min, depth_max, 1,  # values min to max = 1
+                        depth_max, Inf, NA), # values max to Inf = 0
+                        ncol = 3, byrow = TRUE)
+
+    # Apply reclasification matrices
+    suitable_sst <- terra::classify(avg_sst, rcl = sst_rcl)
+    suitable_depth <- terra::classify(depth_crop_resamp, rcl = depth_rcl)
+
+    # Find locations where both SST AND depth AND EEZ = 1
+    suitable_cond <- suitable_sst * suitable_depth
+
+    # Rasterize EEZ
+    eez_raster <- rasterize(eez, suitable_cond, field = 'rgn_key')
+
+    # Mask optimal conditions by EEZ
+    suitable_zones <- mask(suitable_cond, eez_raster)
+
+    area <- cellSize(suitable_zones, unit = 'km', mask = TRUE)
+                         
+    area_by_eez <- (zonal(area, eez_raster, fun = 'sum', na.rm = TRUE)) |> 
+        as_tibble() |> 
+        as.data.frame()
+
+    # Join area dataset to eez dataset to use geometries, apply st_as_sf() to plot
+    opportunity_zones <- inner_join(area_by_eez, eez, by = 'rgn_key') |> 
+        st_as_sf() |> 
+        select(rgn, area)
+
+    # Display oppotunity_zones in easy-to-read table
+    kable_table <- opportunity_zones |> 
+        st_drop_geometry() |> 
+        kable(
+        format = 'simple', 
+        col.names = c("Region", "Area (km^2)"),
+        caption = paste("Opportunity Area by Region for", species, "Aquaculture") 
+        )
+
+    ## Plot !
+    opportunity_map <- tm_basemap("Esri.OceanBasemap") +
+        tm_shape(opportunity_zones) +
+        tm_options(component.autoscale = FALSE) +
+        # Map exclusive economic zones by suitable area                     
+        tm_polygons(fill = 'area', lwd = 0.7, fill_alpha = 0.6,
+                fill.scale = tm_scale_continuous(values = 'brewer.yl_or_rd'),
+                fill.legend = tm_legend(title = "Optimal Area (km^2)",
+                                        position = tm_pos_out('left'))) +
+        tm_compass(position = c('left', 'bottom'), # Add compass
+                    size = 2) +
+        tm_scalebar(position = c('left', 'bottom')) + # Add scalebar
+        tm_title(text = paste("Opportunity Zones for", species, "Aquaculture along the US West Coast"),
+                size = 1,
+                position = tm_pos_out('center', 'top')) +
+        tm_labels(text = 'rgn', size = 0.5, fontface = 'bold', position = 'center')
+
+    print(kable_table)
+    opportunity_map
+}
+```
+
+## Choosing Species!
+
+**Generic Oyster Species** 
+- SST Range: 11-30 ºC
+- Depth Range: 0-70 meters
+
+**Species of Interest:** *Ostrea conchaphila,* aka the native Olympia oyster! 
+- SST Range: 6-20º C ([Source](https://www.interpretivecenter.org/news/the-olympia-oyster)) 
+- Depth Range: usually 0-50 meters ([SeaLifeBase](https://www.sealifebase.ca/summary/Ostrea-conchaphila.html))
+
+### Generic Oyster Results
+
+```{r}
+aq_opportunity_zones(species = "Generic Oyster", sst_min = 11, sst_max = 30, depth_min = -70, depth_max = 0)
+```
+
+### Analysis 
+
+The Central California EEZ appears to be a highly suitable opportunity zone for a generic oyster aquaculture, with over 4,000 kilometers of area falling within the species's SST and depth suitabilty ranges. Monterey and San Francsico Bay areas are ideal aquaculture sites given the natural protection from wave action, however, water quality may be an issue. 
+
+In contrast, Northern California and Oregon EEZ's rank low in suitability, likely due to lack of depth between 0-70 meters. Depending on the type of aquaculture equiptment used, (i.e. floating cages versus bottom-culture) this may not be an issue.
+
+### Olympia Oyster Results
+
+```{r}
+aq_opportunity_zones(species = "Olympia Oyster", sst_min = 6, sst_max = 20, depth_min = -50, depth_max = 0)
+```
+
+### Analysis
+
+The Washington EEZ appears to be a highly suitable opportunity zone for a Olympia oyster aquaculture, ringing true to the oyster's namesake. With over 5,000 kilometers of area falling within the Olympia oyster's cold SST and shallow depth suitabilty ranges, Washington is the ideal site for future aquauculture operations.
+
+In contrast, the rest of the West Coast ranks low in suitability, likely due to lack of SST within the 6-20ºC range. However, the Olympia oyster is the native species to the US West Coast and evidence suggests their range used to extend to Southern California.
+
+### GitHub Link
+
+## References
+
+[^1]: (Hall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M. & O’Keefe, M. Blue Frontiers: Managing the Environmental Costs of Aquaculture (The WorldFish Center, Penang, Malaysia, 2011).)[https://digitalarchive.worldfishcenter.org/items/2d506b5a-74ca-4a3c-aa20-b2fa56feeb29]
+
+[^2]: (Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., & Halpern, B. S. Mapping the global potential for marine aquaculture. Nature Ecology & Evolution, 1, 1317-1324 (2017).)[https://www.nature.com/articles/s41559-017-0257-9]
+
+[^3]: GEBCO Compilation Group (2022) GEBCO_2022 Grid (doi:10.5285/e0f0bb80-ab44-2739-e053-6c86abc0289c).
