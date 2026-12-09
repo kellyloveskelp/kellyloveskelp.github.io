@@ -214,6 +214,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#research-question" id="toc-research-question" class="nav-link active" data-scroll-target="#research-question">Research Question</a>
   <ul class="collapse">
   <li><a href="#based-on-sea-surface-temperature-sst-and-ocean-floor-bathymetry-which-exclusive-economic-zones-eez-off-the-us-west-coast-are-the-most-suitable-aquaculture-sites" id="toc-based-on-sea-surface-temperature-sst-and-ocean-floor-bathymetry-which-exclusive-economic-zones-eez-off-the-us-west-coast-are-the-most-suitable-aquaculture-sites" class="nav-link" data-scroll-target="#based-on-sea-surface-temperature-sst-and-ocean-floor-bathymetry-which-exclusive-economic-zones-eez-off-the-us-west-coast-are-the-most-suitable-aquaculture-sites">Based on Sea Surface Temperature (SST) and ocean floor bathymetry, which Exclusive Economic Zones (EEZ) off the US West Coast are the most suitable aquaculture sites?</a></li>
+  <li><a href="#introduction-to-aquaculture" id="toc-introduction-to-aquaculture" class="nav-link" data-scroll-target="#introduction-to-aquaculture">Introduction to Aquaculture</a></li>
   <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link" data-scroll-target="#about-the-data">About the Data</a></li>
   <li><a href="#data-analysis" id="toc-data-analysis" class="nav-link" data-scroll-target="#data-analysis">Data Analysis</a></li>
   <li><a href="#aquaculture-reclassification-masking-and-mapping-function" id="toc-aquaculture-reclassification-masking-and-mapping-function" class="nav-link" data-scroll-target="#aquaculture-reclassification-masking-and-mapping-function">Aquaculture Reclassification, Masking, and Mapping Function</a></li>
@@ -240,17 +241,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>Research Question</h1>
 <section id="based-on-sea-surface-temperature-sst-and-ocean-floor-bathymetry-which-exclusive-economic-zones-eez-off-the-us-west-coast-are-the-most-suitable-aquaculture-sites" class="level3">
 <h3 class="anchored" data-anchor-id="based-on-sea-surface-temperature-sst-and-ocean-floor-bathymetry-which-exclusive-economic-zones-eez-off-the-us-west-coast-are-the-most-suitable-aquaculture-sites">Based on Sea Surface Temperature (SST) and ocean floor bathymetry, which Exclusive Economic Zones (EEZ) off the US West Coast are the most suitable aquaculture sites?</h3>
-<p>Introduction to Aquaculture in the US</p>
+</section>
+<section id="introduction-to-aquaculture" class="level2">
+<h2 class="anchored" data-anchor-id="introduction-to-aquaculture">Introduction to Aquaculture</h2>
+<p>As global wild fish populations decline due to overfishing and habitat loss, aquaculture presents an opportunity to provide marine protein for a growing human population[^2]. In 2023, the USDA National Agricultural Statistics Service (NASS) counted 3,453 aquaculture farms in the United States, generating $1.908 billion in product sales[^7]. However, most of these farms are found along the Southeastern coast of the US, leaving untapped potential along the US West Coast.</p>
+<p>The aquaculture industry can not only provide a source of sustainble seafood, but it can also provide jobs for those who want to work on the water. In the State of Maine alone, and the total number of jobs in the sector increased by 60% from 2014 to 2023 and now suports well over 1,720 roles. From Spring 2024 through Summer 2025, I worked as an oyster farmer through the (Maine Aquaculture Apprenticeship Program)[https://maineaqua.org/apprenticeship/], geared at training the next generation of water people to farm the sea. My experience in this program heavily informed the following analysis.</p>
 </section>
 <section id="about-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="about-the-data">About the Data</h2>
 <section id="daily-global-5km-satellite-sea-surface-temperature-anomaly" class="level4">
 <h4 class="anchored" data-anchor-id="daily-global-5km-satellite-sea-surface-temperature-anomaly">Daily Global 5km Satellite Sea Surface Temperature Anomaly</h4>
-<p>NOAA’s Coral Reef Watch (CRW) team developed the daily global 5km Sea Surface Temperature (SST) Anomaly product from a suite of NOAA/NASA satellite data to calculate the difference between today’s SST and the long-term average[^4]. In this analysis I will use five rasters derived from this dataset, containing the annual SST from years 2008-2012. This data can be found <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php">here</a>.</p>
+<p>NOAA’s Coral Reef Watch (CRW) team developed the daily global 5km Sea Surface Temperature (SST) Anomaly product from a suite of NOAA/NASA satellite data to calculate the difference between today’s SST and the long-term average[^4]. In this analysis, I will use five rasters derived from this dataset, containing the annual SST from years 2008-2012. This data can be found <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php">here</a>.</p>
 </section>
 <section id="general-bathymetric-chart-of-the-oceans-gebco" class="level4">
 <h4 class="anchored" data-anchor-id="general-bathymetric-chart-of-the-oceans-gebco">General Bathymetric Chart of the Oceans (GEBCO)</h4>
-<p>GEBCO is a non-profit organization that operates under the International Hydrographic Organization(IHO) and the Intergovernmental Oceanographic Commission (IOC) of UNESCO and aims to produce free, open source seabed data and information on the world’s oceans. In this analysis, I use GEBCO’s arc-second interval grid<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. This data can he found <a href="https://www.gebco.net/data-products/gridded-bathymetry-data#area">here</a>.</p>
+<p>GEBCO is a non-profit organization that operates under the International Hydrographic Organization(IHO) and the Intergovernmental Oceanographic Commission (IOC) of UNESCO and aims to produce free, open-source seabed data and information on the world’s oceans. In this analysis, I use GEBCO’s arc-second interval grid<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. This data can he found <a href="https://www.gebco.net/data-products/gridded-bathymetry-data#area">here</a>.</p>
 </section>
 </section>
 <section id="data-analysis" class="level2">
@@ -526,8 +531,11 @@ Washington                5472.049</code></pre>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
-<p>[^4] (NOAA Coral Reef Watch. Daily Global 5km Satellite Sea Surface Temperature Anomaly. Version 3.1. (August 1, 2018).)[https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php]</p>
-<p>[^6] <a href="https://restorationfund.org/programs/olympiaoysters/" class="uri">https://restorationfund.org/programs/olympiaoysters/</a></p>
+<p>[^1]: Hall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M. &amp; O’Keefe, M. Blue Frontiers: Managing the Environmental Costs of Aquaculture (The WorldFish Center, Penang, Malaysia, 2011).<a href="https://eds-223-geospatial.github.io/assignments/HW3.html#fnref1">↩︎</a></p>
+<p>[^2]: Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., &amp; Halpern, B. S. Mapping the global potential for marine aquaculture. <em>Nature Ecology &amp; Evolution</em>, 1, 1317-1324 (2017).<a href="https://eds-223-geospatial.github.io/assignments/HW3.html#fnref2">↩︎</a></p>
+<p>[^3]: GEBCO Compilation Group (2022) GEBCO_2022 Grid (doi:10.5285/e0f0bb80-ab44-2739-e053-6c86abc0289c).<a href="https://eds-223-geospatial.github.io/assignments/HW3.html#fnref3">↩︎</a></p>
+<p>[^4]: (NOAA Coral Reef Watch. Daily Global 5km Satellite Sea Surface Temperature Anomaly. Version 3.1. (August 1, 2018).)[https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php]</p>
+<p>[^6]: <a href="https://restorationfund.org/programs/olympiaoysters/" class="uri">https://restorationfund.org/programs/olympiaoysters/</a></p>
 
 
 </section>

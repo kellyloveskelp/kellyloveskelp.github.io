@@ -1,6 +1,6 @@
 ---
-title: "Identifying Aquaculture Opportunity Zones off the US West Coast"
-subtitle: "Using Sea Surface Temperature (SST), Bathymetry, and Exclusive Economic Zone (EEZ) data"
+title: "Aquaculture Opportunity Zones off the US West Coast"
+subtitle: "Site selection using sea surface temperature, bathymetry, and Exclusive Economic Zone data"
 date: 12-01-2026
 categories: [MEDS, Quarto, R, Geospatial] 
 citation: 
@@ -20,13 +20,13 @@ execute:
 
 # Research Question
 
-### Based on Sea Surface Temperature (SST) and ocean floor bathymetry, which Exclusive Economic Zones (EEZ) off the US West Coast are the most suitable aquaculture sites?
+**Based on Sea Surface Temperature (SST) and ocean floor bathymetry, which Exclusive Economic Zones (EEZ) off the US West Coast are the most suitable aquaculture sites?**
 
 ## Introduction to Aquaculture
 
 As global wild fish populations decline due to overfishing and habitat loss, aquaculture presents an opportunity to provide marine protein for a growing human population\[\^2\]. In 2023, the USDA National Agricultural Statistics Service (NASS) counted 3,453 aquaculture farms in the United States, generating \$1.908 billion in product sales\[\^7\]. However, most of these farms are found along the Southeastern coast of the US, leaving untapped potential along the US West Coast.
 
-The aquaculture industry can not only provide a source of sustainble seafood, but it can also provide jobs for those who want to work on the water. In the State of Maine alone, and the total number of jobs in the sector increased by 60% from 2014 to 2023 and now suports well over 1,720 roles. From Spring 2024 through Summer 2025, I worked as an oyster farmer through the (Maine Aquaculture Apprenticeship Program)[https://maineaqua.org/apprenticeship/], geared at training the next generation of water people to farm the sea. My experience in this program heavily informed the following analysis.
+The aquaculture industry can not only provide a source of sustainble seafood, but it can also provide jobs for those who want to work on the water. In the State of Maine alone, and the total number of jobs in the sector increased by 60% from 2014 to 2023 and now suports well over 1,720 roles. From Spring 2024 through Summer 2025, I worked as an oyster farmer through the (Maine Aquaculture Apprenticeship Program)\[https://maineaqua.org/apprenticeship/\], geared at training the next generation of water people to farm the sea. My experience in this program heavily informed the following analysis.
 
 ## About the Data
 
@@ -52,11 +52,9 @@ GEBCO is a non-profit organization that operates under the International Hydrogr
 
 - Visualize the total aquaculture opportunity area in each EEZ for specific species in the [Aquaculture Species of Interest] Section
 
+#### Inital Data Cleaning and Wrangling
+
 To analyze our time series (2008-2012), I first create a raster composite of the five annual SST rasters and store it as a `SpatRaster`. This allows me to apply computation to the raster composite as a whole in the following code. Before moving forward, I check that all the geodataframe's coordinate reference systems (CRSs) match. This is critical to ensure that spatial operations like `crop()` and `resample()` are applied to the intended geometries. Once the CRSs match, I apply mean() to the SST rasters to find the average SST across time in Celsius. I then use the averaged SST raster to crop and resample the depth raster to the appropriate extent and resolution.
-
-The aquaculture reclassification, masking, and mapping function assigns minimum and maximum temperature and depth parameters to the SST and depth rasters via a reclassification matrix. Suitable aquaculture zones for the species of interest are then captured where both SST and depth values fall within minimum and maximum parameters. Finally, I mask these suitability zones with the West Coast EEZs to determine the total suitable area per EEZ and create a map visualization.
-
-#### Load libraries
 
 ```{r}
 # Load libraries
@@ -67,18 +65,12 @@ library(tmap)        # map making
 library(tidyverse)   # general data handling
 library(viridisLite) # color palettes
 library(kableExtra)  # table formatting
-```
 
-#### Import the data
-
-```{r}
 # Import EEZ data and depth.tif
 eez <- st_read(here("posts", "2026-02-12-eds223-aquaculture-analysis", "data", "wc_regions_clean.shp"))
 
 depth <- rast(here("posts", "2026-02-12-eds223-aquaculture-analysis", "data", "depth.tif"))
-```
 
-```{r}
 # Import SST and create raster stack
 
 # Set directory for folder
@@ -93,9 +85,6 @@ sst_rasters <- list.files(sst_dir,
 sst_stack <- rast(sst_rasters) |> 
     terra::project("EPSG:4326") # Set each raster's CRS
 
-```
-
-```{r}
 # Check CRS's !
 if((st_crs(crs(depth)) == st_crs(crs(sst_stack))) & (st_crs(crs(depth)) == st_crs(crs(eez))) & (st_crs(crs(eez)) == st_crs(crs(sst_stack)))){
     print("CRS's match!")
@@ -107,16 +96,10 @@ if((st_crs(crs(depth)) == st_crs(crs(sst_stack))) & (st_crs(crs(depth)) == st_cr
 }
 ```
 
-#### Average Across SST Rasters
-
 ```{r}
 # Find average SST and convert from Kelvin to Celsius
 avg_sst <- mean(sst_stack, na.rm = TRUE) - 273.15
-```
 
-#### Crop and Resample the Depth Raster
-
-```{r}
 # Crop and resample depth raster to match SST raster
 depth_crop_resamp <- depth |> 
     crop(avg_sst) |> 
@@ -124,6 +107,8 @@ depth_crop_resamp <- depth |>
 ```
 
 ## Aquaculture Reclassification, Masking, and Mapping Function
+
+The aquaculture reclassification, masking, and mapping function assigns minimum and maximum temperature and depth parameters to the SST and depth rasters via a reclassification matrix. Suitable aquaculture zones for the species of interest are then captured where both SST and depth values fall within minimum and maximum parameters. Finally, I mask these suitability zones with the West Coast EEZs to determine the total suitable area per EEZ and create a map visualization.
 
 ```{r}
 aq_opportunity_zones <- function(species, sst_min, sst_max, depth_min, depth_max){
@@ -170,7 +155,7 @@ aq_opportunity_zones <- function(species, sst_min, sst_max, depth_min, depth_max
     kable_table <- opportunity_zones |> 
         st_drop_geometry() |> 
         kable(
-        format = 'simple', 
+        digits = 3, 
         col.names = c("Region", "Area (km^2)"),
         caption = paste("Opportunity Area by Region for", species, "Aquaculture") 
         )
@@ -187,7 +172,7 @@ aq_opportunity_zones <- function(species, sst_min, sst_max, depth_min, depth_max
         tm_compass(position = c('left', 'bottom'), # Add compass
                     size = 2) +
         tm_scalebar(position = c('left', 'bottom')) + # Add scalebar
-        tm_title(text = paste("Opportunity Zones for", species, "Aquaculture along the US West Coast"),
+        tm_title(text = paste("Opportunity Zones for", species, "Aquaculture \nalong the US West Coast"),
                 size = 1,
                 position = tm_pos_out('center', 'top')) +
         tm_labels(text = 'rgn', size = 0.5, fontface = 'bold', position = 'center')
@@ -231,7 +216,7 @@ aq_opportunity_zones(species = "Olympia Oyster", sst_min = 6, sst_max = 20, dept
 
 #### Analysis
 
-The Washington EEZ appears to be a highly suitable opportunity zone for Olympia oyster aquaculture, ringing true to the oyster's namesake. With over 5,000 kilometers of area within the Olympia oyster's low SST and shallow-depth suitability ranges, Washington is an ideal site for future aquaculture operations. As of 2025, restoration groups successfully out-planted over 30 million Olympia oysters to 150 acres of near-shore waters in Puget Sound \[\^6\]. With natural populations in place, we can lay the gastronomic groundwork to reintroduce this native oyster to our dinner plates.
+The Washington State EEZ appears to be a highly suitable opportunity zone for Olympia oyster aquaculture, ringing true to the oyster's namesake. With over 5,000 kilometers of area within the Olympia oyster's low SST and shallow-depth suitability ranges, Washington is an ideal site for future aquaculture operations. As of 2025, restoration groups successfully out-planted over 30 million Olympia oysters to 150 acres of near-shore waters in Puget Sound \[\^6\]. With natural populations in place, we can lay the gastronomic groundwork to reintroduce this native oyster to our dinner plates.
 
 In contrast, the rest of the West Coast ranks low in Olympia oyster aquaculture suitability, likely due to higher SST during warm summer months and a lack of shallow near-shore waters. Farming the Pacific oyster, a shellfish native to Japan, is more common in these areas due to the species wider temperature and depth tolerances.
 
@@ -249,4 +234,4 @@ In contrast, the rest of the West Coast ranks low in Olympia oyster aquaculture 
 
 \[\^6\]: <https://restorationfund.org/programs/olympiaoysters/>
 
-[^7]: https://www.ers.usda.gov/topics/animal-products/aquaculture
+\[\7\]: https://restorationfund.org/programs/olympiaoysters/ 
