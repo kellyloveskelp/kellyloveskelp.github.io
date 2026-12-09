@@ -200,16 +200,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#los-angeles-ca-janurary-2025" id="toc-los-angeles-ca-janurary-2025" class="nav-link active" data-scroll-target="#los-angeles-ca-janurary-2025">Los Angeles, CA, Janurary 2025</a>
+  <li><a href="#los-angeles-california-janurary-2025" id="toc-los-angeles-california-janurary-2025" class="nav-link active" data-scroll-target="#los-angeles-california-janurary-2025">Los Angeles, California, Janurary 2025</a>
   <ul class="collapse">
   <li><a href="#purpose-of-the-project" id="toc-purpose-of-the-project" class="nav-link" data-scroll-target="#purpose-of-the-project">Purpose of the Project</a></li>
   <li><a href="#highlights-of-analysis" id="toc-highlights-of-analysis" class="nav-link" data-scroll-target="#highlights-of-analysis">Highlights of Analysis</a></li>
+  <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link" data-scroll-target="#about-the-data">About the Data</a></li>
   </ul></li>
-  <li><a href="#part-1-false-color-imagery-of-burn-areas-1" id="toc-part-1-false-color-imagery-of-burn-areas-1" class="nav-link" data-scroll-target="#part-1-false-color-imagery-of-burn-areas-1">Part 1: False Color Imagery of Burn Areas</a>
-  <ul class="collapse">
-  <li><a href="#data-analysis" id="toc-data-analysis" class="nav-link" data-scroll-target="#data-analysis">Data Analysis</a></li>
-  </ul></li>
-  <li><a href="#part-2-land-cover-statistics-in-burn-areas-1" id="toc-part-2-land-cover-statistics-in-burn-areas-1" class="nav-link" data-scroll-target="#part-2-land-cover-statistics-in-burn-areas-1">Part 2: Land Cover Statistics in Burn Areas</a></li>
+  <li><a href="#part-1-false-color-imagery-of-burn-areas-1" id="toc-part-1-false-color-imagery-of-burn-areas-1" class="nav-link" data-scroll-target="#part-1-false-color-imagery-of-burn-areas-1">Part 1: False Color Imagery of Burn Areas</a></li>
+  <li><a href="#part-2-land-cover-statistics-in-eaton" id="toc-part-2-land-cover-statistics-in-eaton" class="nav-link" data-scroll-target="#part-2-land-cover-statistics-in-eaton">Part 2: Land Cover Statistics in Eaton</a></li>
   </ul>
 </nav>
     </div>
@@ -220,45 +218,51 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<section id="los-angeles-ca-janurary-2025" class="level2">
-<h2 class="anchored" data-anchor-id="los-angeles-ca-janurary-2025">Los Angeles, CA, Janurary 2025</h2>
+<section id="los-angeles-california-janurary-2025" class="level2">
+<h2 class="anchored" data-anchor-id="los-angeles-california-janurary-2025">Los Angeles, California, Janurary 2025</h2>
 <p>Author: Kelly Morgan</p>
 <p>Date Created: December 12, 2026</p>
+<p><em>This blog post was written for a fellow Python programmer with beginner-to-intermediate geospatial wrangling experience.</em></p>
 <section id="purpose-of-the-project" class="level3">
 <h3 class="anchored" data-anchor-id="purpose-of-the-project">Purpose of the Project</h3>
+<p>The purpose of this project is to gather information on the devastating impacts of the Eaton and Palisades Fires of 2025. Like many Californians, I have family and friends who were forced to evacuate and lost their homes in the fires. Visualizing and quantifying this loss allows us to learn from this event, and may inform future fire management and mitigation.</p>
 </section>
 <section id="highlights-of-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="highlights-of-analysis">Highlights of Analysis</h3>
 <section id="part-1-false-color-imagery-of-burn-areas" class="level4">
-<h4 class="anchored" data-anchor-id="part-1-false-color-imagery-of-burn-areas">Part 1: False Color Imagery of Burn Areas</h4>
+<h4 class="anchored" data-anchor-id="part-1-false-color-imagery-of-burn-areas"><strong>Part 1: False Color Imagery of Burn Areas</strong></h4>
 <ul>
 <li>Fire perimeter and Landsat NETCDF data exploration</li>
-<li>Restoring geospatial information stored in <code>spatial_ref</code></li>
+<li>Recover geospatial information stored in <code>spatial_ref</code></li>
 <li>Visualize the true color Landsat imagery in RGB</li>
 <li>Visualize a false color Landsat imagery with SWIR and NIR</li>
 <li>Map the fire perimeters onto the false color Landsat imagery</li>
 </ul>
 </section>
 <section id="part-2-land-cover-statistics-in-burn-areas" class="level4">
-<h4 class="anchored" data-anchor-id="part-2-land-cover-statistics-in-burn-areas">Part 2: Land Cover Statistics in Burn Areas</h4>
+<h4 class="anchored" data-anchor-id="part-2-land-cover-statistics-in-burn-areas"><strong>Part 2: Land Cover Statistics in Burn Areas</strong></h4>
 <ul>
-<li>Connect to the Microsoft Planetary Computer catalog to load Land-Use/Land-Cover (LULC) and explore the data</li>
-<li>Clip the raster to our fire perimeter geometries</li>
+<li>Connect to the Microsoft Planetary Computer (MPC) catalog to load Land-Use/Land-Cover (LULC) raster and explore the data</li>
+<li>Clip the LULC raster to our fire perimeter geometries</li>
 <li>Optimize code for categorical land cover visualization</li>
 <li>Calculate the percentage of land cover type in burn areas</li>
 </ul>
-<p><strong>Link to GitHub repo.</strong></p>
 </section>
+<section id="part-3-environmental-inequities-in-burn-areas-tbd" class="level4">
+<h4 class="anchored" data-anchor-id="part-3-environmental-inequities-in-burn-areas-tbd"><strong>Part 3: Environmental Inequities in Burn Areas ?? TBD</strong></h4>
+</section>
+</section>
+<section id="about-the-data" class="level3">
+<h3 class="anchored" data-anchor-id="about-the-data">About the Data</h3>
+<p><strong>All data and additional analysis can be accessed on <a href="https://github.com/kellyloveskelp/wildfire-landsat-analysis.git">GitHub</a>.</strong></p>
 </section>
 </section>
 <section id="part-1-false-color-imagery-of-burn-areas-1" class="level2">
 <h2 class="anchored" data-anchor-id="part-1-false-color-imagery-of-burn-areas-1">Part 1: False Color Imagery of Burn Areas</h2>
-<section id="data-analysis" class="level3">
-<h3 class="anchored" data-anchor-id="data-analysis">Data Analysis</h3>
 <section id="load-libraries" class="level4">
 <h4 class="anchored" data-anchor-id="load-libraries">Load Libraries</h4>
 <p>To conduct our analysis we need the following libraries.</p>
-<div id="99c19b52" class="cell" data-execution_count="52">
+<div id="99c19b52" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -279,7 +283,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="import-the-data-and-explore" class="level4">
 <h4 class="anchored" data-anchor-id="import-the-data-and-explore">Import the data and explore</h4>
-<div id="25698b19" class="cell" data-execution_count="53">
+<p>Here we’ll import five datasets: - <code>eaton</code> is the geometric perimeter of the Eaton Fire - <code>pali</code> is the geometric perimeter of the Palisades Fire - <code>ca</code> is the geometric perimeter of California - <code>labels</code> contains the land cover classification key for the MPC LULC raster - <code>fp</code> and <code>landsat</code> provide the file path and Landsat satellite imagery for true color and false color image analysis</p>
+<div id="25698b19" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fire perimeters</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>eaton <span class="op">=</span> gpd.read_file(os.path.join(<span class="st">'data'</span>, </span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                                   <span class="st">'land-cover-stats-data'</span>,</span>
@@ -303,74 +308,120 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Landsat imagery</span></span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>fp <span class="op">=</span> os.path.join(<span class="st">'data'</span>, <span class="st">'landsat8-2025-02-23-palisades-eaton.nc'</span>)</span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>landsat <span class="op">=</span> xr.open_dataset(fp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">--------------------------------------------------------------------</span>
+
+<span class="ansi-red-fg">KeyboardInterrupt</span>                  Traceback (most recent call last)
+
+Cell <span class="ansi-green-fg">In[3], line 23</span>
+
+<span class="ansi-green-fg ansi-bold">     21</span> <span style="font-style:italic;color:rgb(95,135,135)"># Landsat imagery</span>
+
+<span class="ansi-green-fg ansi-bold">     22</span> fp <span style="color:rgb(98,98,98)">=</span> os<span style="color:rgb(98,98,98)">.</span>path<span style="color:rgb(98,98,98)">.</span>join(<span style="color:rgb(175,0,0)">'</span><span style="color:rgb(175,0,0)">data</span><span style="color:rgb(175,0,0)">'</span>, <span style="color:rgb(175,0,0)">'</span><span style="color:rgb(175,0,0)">landsat8-2025-02-23-palisades-eaton.nc</span><span style="color:rgb(175,0,0)">'</span>)
+
+<span class="ansi-green-fg">---&gt; 23</span> landsat <span style="color:rgb(98,98,98)">=</span> <span class="ansi-yellow-bg">xr</span><span style="color:rgb(98,98,98)" class="ansi-yellow-bg">.</span><span class="ansi-yellow-bg">open_dataset</span><span class="ansi-yellow-bg">(</span><span class="ansi-yellow-bg">fp</span><span class="ansi-yellow-bg">)</span>
+
+
+
+File <span class="ansi-green-fg">/opt/anaconda3/envs/eds220-env/lib/python3.11/site-packages/xarray/backends/api.py:652</span>, in <span class="ansi-cyan-fg">open_dataset</span><span class="ansi-blue-fg">(filename_or_obj, engine, chunks, cache, decode_cf, mask_and_scale, decode_times, decode_timedelta, use_cftime, concat_characters, decode_coords, drop_variables, inline_array, chunked_array_type, from_array_kwargs, backend_kwargs, **kwargs)</span>
+
+<span class="ansi-green-fg ansi-bold">    649</span>     kwargs<span style="color:rgb(98,98,98)">.</span>update(backend_kwargs)
+
+<span class="ansi-green-fg ansi-bold">    651</span> <span style="font-weight:bold;color:rgb(0,135,0)">if</span> engine <span style="font-weight:bold;color:rgb(175,0,255)">is</span> <span style="font-weight:bold;color:rgb(0,135,0)">None</span>:
+
+<span class="ansi-green-fg">--&gt; 652</span>     engine <span style="color:rgb(98,98,98)">=</span> <span class="ansi-yellow-bg">plugins</span><span style="color:rgb(98,98,98)" class="ansi-yellow-bg">.</span><span class="ansi-yellow-bg">guess_engine</span><span class="ansi-yellow-bg">(</span><span class="ansi-yellow-bg">filename_or_obj</span><span class="ansi-yellow-bg">)</span>
+
+<span class="ansi-green-fg ansi-bold">    654</span> <span style="font-weight:bold;color:rgb(0,135,0)">if</span> from_array_kwargs <span style="font-weight:bold;color:rgb(175,0,255)">is</span> <span style="font-weight:bold;color:rgb(0,135,0)">None</span>:
+
+<span class="ansi-green-fg ansi-bold">    655</span>     from_array_kwargs <span style="color:rgb(98,98,98)">=</span> {}
+
+
+
+File <span class="ansi-green-fg">/opt/anaconda3/envs/eds220-env/lib/python3.11/site-packages/xarray/backends/plugins.py:147</span>, in <span class="ansi-cyan-fg">guess_engine</span><span class="ansi-blue-fg">(store_spec)</span>
+
+<span class="ansi-green-fg ansi-bold">    145</span> <span style="font-weight:bold;color:rgb(0,135,0)">for</span> engine, backend <span style="font-weight:bold;color:rgb(175,0,255)">in</span> engines<span style="color:rgb(98,98,98)">.</span>items():
+
+<span class="ansi-green-fg ansi-bold">    146</span>     <span style="font-weight:bold;color:rgb(0,135,0)">try</span>:
+
+<span class="ansi-green-fg">--&gt; 147</span>         <span style="font-weight:bold;color:rgb(0,135,0)">if</span> <span class="ansi-yellow-bg">backend</span><span style="color:rgb(98,98,98)" class="ansi-yellow-bg">.</span><span class="ansi-yellow-bg">guess_can_open</span><span class="ansi-yellow-bg">(</span><span class="ansi-yellow-bg">store_spec</span><span class="ansi-yellow-bg">)</span>:
+
+<span class="ansi-green-fg ansi-bold">    148</span>             <span style="font-weight:bold;color:rgb(0,135,0)">return</span> engine
+
+<span class="ansi-green-fg ansi-bold">    149</span>     <span style="font-weight:bold;color:rgb(0,135,0)">except</span> <span style="font-weight:bold;color:rgb(215,95,95)">PermissionError</span>:
+
+
+
+File <span class="ansi-green-fg">/opt/anaconda3/envs/eds220-env/lib/python3.11/site-packages/xarray/backends/netCDF4_.py:633</span>, in <span class="ansi-cyan-fg">NetCDF4BackendEntrypoint.guess_can_open</span><span class="ansi-blue-fg">(self, filename_or_obj)</span>
+
+<span class="ansi-green-fg ansi-bold">    631</span> <span style="font-weight:bold;color:rgb(0,135,0)">if</span> <span style="color:rgb(0,135,0)">isinstance</span>(filename_or_obj, <span style="color:rgb(0,135,0)">str</span>) <span style="font-weight:bold;color:rgb(175,0,255)">and</span> is_remote_uri(filename_or_obj):
+
+<span class="ansi-green-fg ansi-bold">    632</span>     <span style="font-weight:bold;color:rgb(0,135,0)">return</span> <span style="font-weight:bold;color:rgb(0,135,0)">True</span>
+
+<span class="ansi-green-fg">--&gt; 633</span> magic_number <span style="color:rgb(98,98,98)">=</span> <span class="ansi-yellow-bg">try_read_magic_number_from_path</span><span class="ansi-yellow-bg">(</span><span class="ansi-yellow-bg">filename_or_obj</span><span class="ansi-yellow-bg">)</span>
+
+<span class="ansi-green-fg ansi-bold">    634</span> <span style="font-weight:bold;color:rgb(0,135,0)">if</span> magic_number <span style="font-weight:bold;color:rgb(175,0,255)">is</span> <span style="font-weight:bold;color:rgb(175,0,255)">not</span> <span style="font-weight:bold;color:rgb(0,135,0)">None</span>:
+
+<span class="ansi-green-fg ansi-bold">    635</span>     <span style="font-style:italic;color:rgb(95,135,135)"># netcdf 3 or HDF5</span>
+
+<span class="ansi-green-fg ansi-bold">    636</span>     <span style="font-weight:bold;color:rgb(0,135,0)">return</span> magic_number<span style="color:rgb(98,98,98)">.</span>startswith((<span style="color:rgb(175,0,0)">b</span><span style="color:rgb(175,0,0)">"</span><span style="color:rgb(175,0,0)">CDF</span><span style="color:rgb(175,0,0)">"</span>, <span style="color:rgb(175,0,0)">b</span><span style="color:rgb(175,0,0)">"</span><span style="font-weight:bold;color:rgb(175,95,0)">\211</span><span style="color:rgb(175,0,0)">HDF</span><span style="font-weight:bold;color:rgb(175,95,0)">\r</span><span style="font-weight:bold;color:rgb(175,95,0)">\n</span><span style="font-weight:bold;color:rgb(175,95,0)">\032</span><span style="font-weight:bold;color:rgb(175,95,0)">\n</span><span style="color:rgb(175,0,0)">"</span>))
+
+
+
+File <span class="ansi-green-fg">/opt/anaconda3/envs/eds220-env/lib/python3.11/site-packages/xarray/core/utils.py:649</span>, in <span class="ansi-cyan-fg">try_read_magic_number_from_path</span><span class="ansi-blue-fg">(pathlike, count)</span>
+
+<span class="ansi-green-fg ansi-bold">    647</span> <span style="font-weight:bold;color:rgb(0,135,0)">try</span>:
+
+<span class="ansi-green-fg ansi-bold">    648</span>     <span style="font-weight:bold;color:rgb(0,135,0)">with</span> <span style="color:rgb(0,135,0)">open</span>(path, <span style="color:rgb(175,0,0)">"</span><span style="color:rgb(175,0,0)">rb</span><span style="color:rgb(175,0,0)">"</span>) <span style="font-weight:bold;color:rgb(0,135,0)">as</span> f:
+
+<span class="ansi-green-fg">--&gt; 649</span>         <span style="font-weight:bold;color:rgb(0,135,0)">return</span> <span class="ansi-yellow-bg">read_magic_number_from_file</span><span class="ansi-yellow-bg">(</span><span class="ansi-yellow-bg">f</span><span class="ansi-yellow-bg">,</span><span class="ansi-yellow-bg"> </span><span class="ansi-yellow-bg">count</span><span class="ansi-yellow-bg">)</span>
+
+<span class="ansi-green-fg ansi-bold">    650</span> <span style="font-weight:bold;color:rgb(0,135,0)">except</span> (<span style="font-weight:bold;color:rgb(215,95,95)">FileNotFoundError</span>, <span style="font-weight:bold;color:rgb(215,95,95)">TypeError</span>):
+
+<span class="ansi-green-fg ansi-bold">    651</span>     <span style="font-weight:bold;color:rgb(0,135,0)">pass</span>
+
+
+
+File <span class="ansi-green-fg">/opt/anaconda3/envs/eds220-env/lib/python3.11/site-packages/xarray/core/utils.py:637</span>, in <span class="ansi-cyan-fg">read_magic_number_from_file</span><span class="ansi-blue-fg">(filename_or_obj, count)</span>
+
+<span class="ansi-green-fg ansi-bold">    635</span>     <span style="font-weight:bold;color:rgb(0,135,0)">if</span> filename_or_obj<span style="color:rgb(98,98,98)">.</span>tell() <span style="color:rgb(98,98,98)">!=</span> <span style="color:rgb(98,98,98)">0</span>:
+
+<span class="ansi-green-fg ansi-bold">    636</span>         filename_or_obj<span style="color:rgb(98,98,98)">.</span>seek(<span style="color:rgb(98,98,98)">0</span>)
+
+<span class="ansi-green-fg">--&gt; 637</span>     magic_number <span style="color:rgb(98,98,98)">=</span> <span class="ansi-yellow-bg">filename_or_obj</span><span style="color:rgb(98,98,98)" class="ansi-yellow-bg">.</span><span class="ansi-yellow-bg">read</span><span class="ansi-yellow-bg">(</span><span class="ansi-yellow-bg">count</span><span class="ansi-yellow-bg">)</span>
+
+<span class="ansi-green-fg ansi-bold">    638</span>     filename_or_obj<span style="color:rgb(98,98,98)">.</span>seek(<span style="color:rgb(98,98,98)">0</span>)
+
+<span class="ansi-green-fg ansi-bold">    639</span> <span style="font-weight:bold;color:rgb(0,135,0)">else</span>:
+
+
+
+<span class="ansi-red-fg">KeyboardInterrupt</span>: </pre>
+</div>
+</div>
 </div>
 <section id="eaton-and-palisades-perimeter-geometries" class="level5">
 <h5 class="anchored" data-anchor-id="eaton-and-palisades-perimeter-geometries">Eaton and Palisades Perimeter Geometries</h5>
-<div id="d05ac998" class="cell" data-execution_count="54">
+<p>What do our dataframes look like?</p>
+<div id="d05ac998" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>eaton.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="54">
-<div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">--------------------------------------------------------------------</span>
+
+<span class="ansi-red-fg">NameError</span>                          Traceback (most recent call last)
+
+Cell <span class="ansi-green-fg">In[1], line 1</span>
+
+<span class="ansi-green-fg">----&gt; 1</span> <span class="ansi-yellow-bg">eaton</span><span style="color:rgb(98,98,98)">.</span>head()
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">OBJECTID</th>
-<th data-quarto-table-cell-role="th">type</th>
-<th data-quarto-table-cell-role="th">Shape__Are</th>
-<th data-quarto-table-cell-role="th">Shape__Len</th>
-<th data-quarto-table-cell-role="th">geometry</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
-<td>1</td>
-<td>Heat Perimeter</td>
-<td>2206.265625</td>
-<td>270.199719</td>
-<td>POLYGON ((-13146936.686 4051222.067, -13146932...</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
-<td>2</td>
-<td>Heat Perimeter</td>
-<td>20710.207031</td>
-<td>839.204218</td>
-<td>POLYGON ((-13150835.463 4052713.929, -13150831...</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
-<td>3</td>
-<td>Heat Perimeter</td>
-<td>3639.238281</td>
-<td>250.304502</td>
-<td>POLYGON ((-13153094.697 4053057.596, -13153113...</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
-<td>4</td>
-<td>Heat Perimeter</td>
-<td>1464.550781</td>
-<td>148.106792</td>
-<td>POLYGON ((-13145097.740 4053118.235, -13145100...</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
-<td>5</td>
-<td>Heat Perimeter</td>
-<td>4132.753906</td>
-<td>247.960744</td>
-<td>POLYGON ((-13153131.126 4053196.882, -13153131...</td>
-</tr>
-</tbody>
-</table>
 
+<span class="ansi-red-fg">NameError</span>: name 'eaton' is not defined</pre>
 </div>
 </div>
 </div>
-<div id="41b85aa1" class="cell" data-execution_count="55">
+<div id="41b85aa1" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pali.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="55">
 <div>
@@ -434,6 +485,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p>What type of attributes are we working with?</p>
 <div id="ea8ae281" class="cell" data-execution_count="56">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(pali))</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pali.dtypes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -460,6 +512,7 @@ geometry      geometry
 dtype: object</code></pre>
 </div>
 </div>
+<p>Do the CRS’s, projections, and datums of our datframes match?</p>
 <div id="da225da3" class="cell" data-execution_count="58">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Assert that CRS's match!</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> eaton.crs <span class="op">==</span> pali.crs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -497,6 +550,7 @@ Is projected?  True</code></pre>
 </section>
 <section id="landsat-imagery" class="level5">
 <h5 class="anchored" data-anchor-id="landsat-imagery">Landsat Imagery</h5>
+<p>What information is contained in the netCDF dataframe <code>landsat</code>?</p>
 <div id="65bd0e1f" class="cell" data-execution_count="61">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Explore the Landsat imagery</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>landsat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -895,6 +949,7 @@ Data variables:
       dtype='float64', name='x', length=2742))</pre></div></li></ul></div></li><li class="xr-section-item"><input id="section-2ea6562d-1e7a-4177-949b-79fbc149d04a" class="xr-section-summary-in" type="checkbox" disabled=""><label for="section-2ea6562d-1e7a-4177-949b-79fbc149d04a" class="xr-section-summary" title="Expand/collapse section">Attributes: <span>(0)</span></label><div class="xr-section-inline-details"></div><div class="xr-section-details"><dl class="xr-attrs"></dl></div></li></ul></div></div>
 </div>
 </div>
+<p>What is the CRS, size, dimensions, coordinates, and extent of our raster?</p>
 <div id="7985d8fc" class="cell" data-execution_count="62">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'CRS: '</span>, landsat.rio.crs)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Height:'</span>, landsat.rio.height)</span>
@@ -919,7 +974,7 @@ Spatial bounding box:
 (334395.0, 3756525.0, 416655.0, 3799065.0)</code></pre>
 </div>
 </div>
-<p>The Landsat image does not have an associated CRS. Instead, this information is stored in <code>spatial_ref</code> as <code>crs_wkt</code>. To plot the Landsat data we need to assign the proper CRS to the dataset and then reproject our Eaton and Palisades perimeters to that same CRS.</p>
+<p>Our exploration revealed the Landsat image does not have an associated CRS. Instead, this information is stored in <code>spatial_ref</code> as <code>crs_wkt</code>. To plot the Landsat data we need to assign the proper CRS to the dataset and then reproject our Eaton and Palisades perimeters to that same CRS.</p>
 <div id="450368bb" class="cell" data-execution_count="63">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># What is the "crs_wkt" stored in "spatial_ref" ?</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>landsat[<span class="st">'spatial_ref'</span>].crs_wkt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -927,9 +982,10 @@ Spatial bounding box:
 <pre><code>'PROJCS["WGS 84 / UTM zone 11N",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4326"]],PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",-117],PARAMETER["scale_factor",0.9996],PARAMETER["false_easting",500000],PARAMETER["false_northing",0],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],AUTHORITY["EPSG","32611"]]'</code></pre>
 </div>
 </div>
-<div id="32cc10df" class="cell" data-execution_count="64">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>landsat <span class="op">=</span> landsat.rio.write_crs(landsat[<span class="st">'spatial_ref'</span>].crs_wkt)</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(landsat.rio.crs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="32cc10df" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reassign the stored CRS to landsat</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>landsat <span class="op">=</span> landsat.rio.write_crs(landsat[<span class="st">'spatial_ref'</span>].crs_wkt)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(landsat.rio.crs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>EPSG:32611</code></pre>
 </div>
@@ -946,6 +1002,7 @@ Spatial bounding box:
 </section>
 <section id="visualize-the-landsat-imagery-in-true-color-rgb" class="level4">
 <h4 class="anchored" data-anchor-id="visualize-the-landsat-imagery-in-true-color-rgb">Visualize the Landsat Imagery in true color (RGB)</h4>
+<p>A true color image is visualized by bands in the visible light spectrum, specifically red, green, and blue. These wavelengths form the colors we are used to seeing in our day-today lives. The result is an image that appears much like a scene you may experience from the window of an airplane– the mountains are a redish-brown, vegetation is green, and the ocean is blue.</p>
 <div id="144e7700" class="cell" data-execution_count="66">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>landsat[[<span class="st">'red'</span>, <span class="st">'green'</span>, <span class="st">'blue'</span>]].to_dataarray().plot.imshow(robust<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
@@ -960,8 +1017,7 @@ Spatial bounding box:
 </div>
 </div>
 </div>
-<p><em>“RuntimeWarning: invalid value encountered in cast xx = (xx * 255).astype(np.uint8)”</em></p>
-<p>Although the image rendered, there is a warning that indicates there may be NaN’s in the dataset. To resolce this, I’ll assign the NaN’s to 0 and replot.</p>
+<p>Although the true color image rendered, there is a warning that indicates there may be NaN’s in the dataset. To resolve this, I’ll assign the NaN’s to 0 and replot.</p>
 <div id="de78b77a" class="cell" data-execution_count="67">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>landsat <span class="op">=</span> landsat.fillna(<span class="dv">0</span>)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>true_color <span class="op">=</span> landsat[[<span class="st">'red'</span>, <span class="st">'green'</span>, <span class="st">'blue'</span>]].to_dataarray().plot.imshow(robust<span class="op">=</span><span class="va">True</span>)</span>
@@ -974,7 +1030,9 @@ Spatial bounding box:
 </div>
 </div>
 </div>
-<p>Description of true color imagery, foreshadow false color imagery</p>
+<p>True color aerial images can be extremely helpful for obvious reasons. In the above image we can clearly deliniate dense urban development (grey/white) from the surrounding vegetated spaces (green). If we know the scale of the image taken, we can even measure the area or extent of large objects on the ground, for instance, the length of a highway or extent of urban sprawl.</p>
+<p>However, what if we wanted to visualize vegetation health? Or soil water content? We may not be able to see this using the visible light spectrum, but these characteristics happen to have very distinguishable spectral signatures in Near-Infrared and Shortwave Infrared wavelengths. When we create a false color image, we visualize these bands through our normal color channels.</p>
+<p><strong><em>Fun fact!</em></strong> Many bats, birds, and bugs that pollintate flowers possess the ability to see ultraviolet wavelengths. This enables them to more easily distinguish between different flowers <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12477309/">(Lunau, Camargo, and Ren 2025)</a>.</p>
 </section>
 <section id="visualize-the-landsat-imagery-in-false-color-swirnir" class="level4">
 <h4 class="anchored" data-anchor-id="visualize-the-landsat-imagery-in-false-color-swirnir">Visualize the Landsat Imagery in false color (SWIR/NIR)</h4>
@@ -989,16 +1047,35 @@ Spatial bounding box:
 </div>
 </div>
 </div>
-<p>Description of false color imagery</p>
+<p>In the above image, we are seeing Shortwave Infrared (SWIR) represented as red, Near Infrared (NIR) represented as green, and red color represented as blue. The ocean absorbs most SWIR, NIR, and red wavelengths, therefore, appears black in this image.</p>
+<p>There are two distinct patches in this image that reflect SWIR (red) but not NIR (green). Given healthy vegetation reflects NIR, and most vegetation likely burned in the fires, these could be our burn scars. Let’s map our fire perimeter geometries on top of the raster and see.</p>
 </section>
 <section id="map-the-fire-perimeters-onto-the-false-color-landsat-imagery" class="level4">
-<h4 class="anchored" data-anchor-id="map-the-fire-perimeters-onto-the-false-color-landsat-imagery">- Map the fire perimeters onto the false color Landsat imagery</h4>
-<div id="0c1b40dd" class="cell" data-execution_count="69">
+<h4 class="anchored" data-anchor-id="map-the-fire-perimeters-onto-the-false-color-landsat-imagery">Map the fire perimeters onto the false color Landsat imagery</h4>
+<p>Before we plot the raster, let’s calculate the aspect ratio based on the raster height and width. This will ensure the projected image isn’t distorted.</p>
+<div id="0c1b40dd" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Set the aspect ratio of Landsat raster</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>aspect_ratio <span class="op">=</span> landsat.rio.width <span class="op">/</span> landsat.rio.height </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">--------------------------------------------------------------------</span>
+
+<span class="ansi-red-fg">NameError</span>                          Traceback (most recent call last)
+
+Cell <span class="ansi-green-fg">In[4], line 2</span>
+
+<span class="ansi-green-fg ansi-bold">      1</span> <span style="font-style:italic;color:rgb(95,135,135)"># Set the aspect ratio of Landsat raster</span>
+
+<span class="ansi-green-fg">----&gt; 2</span> aspect_ratio <span style="color:rgb(98,98,98)">=</span> <span class="ansi-yellow-bg">landsat</span><span style="color:rgb(98,98,98)">.</span>rio<span style="color:rgb(98,98,98)">.</span>width <span style="color:rgb(98,98,98)">/</span> landsat<span style="color:rgb(98,98,98)">.</span>rio<span style="color:rgb(98,98,98)">.</span>height 
+
+
+
+<span class="ansi-red-fg">NameError</span>: name 'landsat' is not defined</pre>
 </div>
-<div id="c34c907c" class="cell" data-execution_count="70">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span><span class="op">*</span>aspect_ratio, <span class="dv">8</span>))</span>
+</div>
+</div>
+<div id="c34c907c" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span><span class="op">*</span>aspect_ratio, <span class="dv">8</span>)) <span class="co"># Multiply figure size by the aspect ratio</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>                       </span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>false_color.plot.imshow(ax<span class="op">=</span>ax, robust<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -1057,7 +1134,7 @@ Spatial bounding box:
 <span id="cb27-57"><a href="#cb27-57" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-58"><a href="#cb27-58" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-59"><a href="#cb27-59" aria-hidden="true" tabindex="-1"></a><span class="co"># # Create a legend for the false color bands and boundary</span></span>
-<span id="cb27-60"><a href="#cb27-60" aria-hidden="true" tabindex="-1"></a><span class="co"># legend_swir = mpatches.Patch(color = "#eb6a4b", label = 'SWIR:\n Burned Area')</span></span>
+<span id="cb27-60"><a href="#cb27-60" aria-hidden="true" tabindex="-1"></a><span class="co"># legend_swir = mpatches.Patch(color = "#e08600", label = 'SWIR:\n Burned Area')</span></span>
 <span id="cb27-61"><a href="#cb27-61" aria-hidden="true" tabindex="-1"></a><span class="co"># legend_fire = mpatches.Patch(color = "darkred", label = 'Fire Boundary')</span></span>
 <span id="cb27-62"><a href="#cb27-62" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-63"><a href="#cb27-63" aria-hidden="true" tabindex="-1"></a><span class="co"># # Plot legend</span></span>
@@ -1089,18 +1166,17 @@ Spatial bounding box:
 </div>
 </div>
 </div>
-<p>Analysis of map</p>
+<p>Plotting the Eaton and Palisades fire perimeters over the false-color rendering of Los Angeles Landsat imagery confirms the assumption that the burn areas reflect SWIR and absorb NIR wavelengths. According to the NASA Earth Obervatory[citation], bare-earth ranges from tan to pink when SWIR is set to the red channel.</p>
+<p>Taking a closer look at the imagery, the Palisades fire appears as if it may have burned further east than the estimated perimeter. This is a good example of how using satellite imagery can ellucidate what we can’t see from the ground.</p>
+<p>In Part 2, we are going to classify land cover into different categories to better understand what burned in these devastating fires.</p>
 </section>
 </section>
-</section>
-<section id="part-2-land-cover-statistics-in-burn-areas-1" class="level2">
-<h2 class="anchored" data-anchor-id="part-2-land-cover-statistics-in-burn-areas-1">Part 2: Land Cover Statistics in Burn Areas</h2>
+<section id="part-2-land-cover-statistics-in-eaton" class="level2">
+<h2 class="anchored" data-anchor-id="part-2-land-cover-statistics-in-eaton">Part 2: Land Cover Statistics in Eaton</h2>
 <section id="mpc-catalog-search" class="level4">
 <h4 class="anchored" data-anchor-id="mpc-catalog-search">MPC Catalog search</h4>
-<ul>
-<li>We search with a bounding box: a list <code>[xmin, ymin, xmax, ymax]</code> in EPSG:4326.</li>
-<li>Our bounding box comes from the Eaton Fire perimeter.</li>
-</ul>
+<p>The Microsoft Planetary Computer Catalog stores petabytes of environmental monitioring data and allows for easy access via an python-integrated API. In the following code, we are going to pull the “10m Annual Land Use Land Cover (9-class) V2” dataset that provides a time series of annual global maps on land use and land cover.</p>
+<p>To search the catalog, we use a geographic bounding box: a list <code>[xmin, ymin, xmax, ymax]</code> in EPSG:4326. For this project, we will use the boundaries from the Eaton Fire perimeter.</p>
 <div id="40f07a58" class="cell" data-execution_count="71">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create list of bounding box coords for search in 4326 CRS</span></span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>eaton_bbox <span class="op">=</span> <span class="bu">list</span>(eaton.to_crs(<span class="st">'EPSG:4326'</span>).total_bounds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -10698,7 +10774,7 @@ CRS:  EPSG:32611</code></pre>
 <pre><code>No-data values:  0</code></pre>
 </div>
 </div>
-<p><strong>REWRITE IN OWN WORDS</strong></p>
+<p><strong>REWRITE IN OWN WORDS</strong> &gt;&gt;</p>
 <p>In our first lesson about rasters we saw how to clip a raster to a rectangular region. In our case, we want to clip the raster exactly to the fire perimeter. <strong>Clipping can be a costly operation for such a big raster relative to a detailed geometry.</strong> So we will perform the clipping in two steps:</p>
 <ol type="1">
 <li>Clip the raster to the fire perimeter bounding box using <code>rio.clip_box()</code> and then</li>
