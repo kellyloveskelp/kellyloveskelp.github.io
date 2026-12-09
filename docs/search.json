@@ -60,7 +60,7 @@
     "href": "posts/2026-02-12-eds223-aquaculture-analysis/aq_opportunity_zones.html#about-the-data",
     "title": "Aquaculture Opportunity Zones off the US West Coast",
     "section": "About the Data",
-    "text": "About the Data\n\nDaily Global 5km Satellite Sea Surface Temperature Anomaly\nNOAA’s Coral Reef Watch (CRW) team developed the daily global 5km Sea Surface Temperature (SST) Anomaly product from a suite of NOAA/NASA satellite data to calculate the difference between today’s SST and the long-term average[^4]. In this analysis, I will use five rasters derived from this dataset, containing the annual SST from years 2008-2012. This data can be found here.\n\n\nGeneral Bathymetric Chart of the Oceans (GEBCO)\nGEBCO is a non-profit organization that operates under the International Hydrographic Organization(IHO) and the Intergovernmental Oceanographic Commission (IOC) of UNESCO and aims to produce free, open-source seabed data and information on the world’s oceans. In this analysis, I use GEBCO’s arc-second interval grid1. This data can he found here."
+    "text": "About the Data\n\nDaily Global 5km Satellite Sea Surface Temperature Anomaly\nNOAA’s Coral Reef Watch (CRW) team developed the daily global 5km Sea Surface Temperature (SST) Anomaly product from a suite of NOAA/NASA satellite data to calculate the difference between today’s SST and the long-term average[^4]. In this analysis, I will use five rasters derived from this dataset, containing the annual SST from years 2008-2012. This data can be found here.\n\n\nGeneral Bathymetric Chart of the Oceans (GEBCO)\nGEBCO is a non-profit organization that operates under the International Hydrographic Organization(IHO) and the Intergovernmental Oceanographic Commission (IOC) of UNESCO and aims to produce free, open-source seabed data and information on the world’s oceans. In this analysis, I use GEBCO’s arc-second interval grid[^3]. This data can he found here."
   },
   {
     "objectID": "posts/2026-02-12-eds223-aquaculture-analysis/aq_opportunity_zones.html#data-analysis",
@@ -88,14 +88,7 @@
     "href": "posts/2026-02-12-eds223-aquaculture-analysis/aq_opportunity_zones.html#references",
     "title": "Aquaculture Opportunity Zones off the US West Coast",
     "section": "References",
-    "text": "References\n[^1]: Hall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M. & O’Keefe, M. Blue Frontiers: Managing the Environmental Costs of Aquaculture (The WorldFish Center, Penang, Malaysia, 2011).↩︎\n[^2]: Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., & Halpern, B. S. Mapping the global potential for marine aquaculture. Nature Ecology & Evolution, 1, 1317-1324 (2017).↩︎\n[^3]: GEBCO Compilation Group (2022) GEBCO_2022 Grid (doi:10.5285/e0f0bb80-ab44-2739-e053-6c86abc0289c).↩︎\n[^4]: (NOAA Coral Reef Watch. Daily Global 5km Satellite Sea Surface Temperature Anomaly. Version 3.1. (August 1, 2018).)[https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php]\n[^6]: https://restorationfund.org/programs/olympiaoysters/\n[\\7]: https://restorationfund.org/programs/olympiaoysters/"
-  },
-  {
-    "objectID": "posts/2026-02-12-eds223-aquaculture-analysis/aq_opportunity_zones.html#footnotes",
-    "href": "posts/2026-02-12-eds223-aquaculture-analysis/aq_opportunity_zones.html#footnotes",
-    "title": "Aquaculture Opportunity Zones off the US West Coast",
-    "section": "Footnotes",
-    "text": "Footnotes\n\n\nGEBCO Compilation Group (2022) GEBCO_2022 Grid (doi:10.5285/e0f0bb80-ab44-2739-e053-6c86abc0289c).↩︎"
+    "text": "References\n[^1]: Hall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M. & O’Keefe, M. Blue Frontiers: Managing the Environmental Costs of Aquaculture (The WorldFish Center, Penang, Malaysia, 2011).(https://eds-223-geospatial.github.io/assignments/HW3.html#fnref1)\n[^2]: Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., & Halpern, B. S. Mapping the global potential for marine aquaculture. Nature Ecology & Evolution, 1, 1317-1324 (2017).↩︎\n[^3]: GEBCO Compilation Group (2022) GEBCO_2022 Grid (doi:10.5285/e0f0bb80-ab44-2739-e053-6c86abc0289c).(https://eds-223-geospatial.github.io/assignments/HW3.html#fnref3)\n[^4]: (NOAA Coral Reef Watch. Daily Global 5km Satellite Sea Surface Temperature Anomaly. Version 3.1. (August 1, 2018).)[https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php]\n[^6]: https://restorationfund.org/programs/olympiaoysters/\n[\\7]: https://restorationfund.org/programs/olympiaoysters/"
   },
   {
     "objectID": "index.html",

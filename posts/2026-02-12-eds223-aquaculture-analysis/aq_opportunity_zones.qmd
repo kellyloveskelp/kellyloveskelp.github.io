@@ -18,6 +18,9 @@ execute:
 
 *This blog post was written for a general audience who may not have geospatial wrangling experience.*
 
+![Myself working for (Bombazine Oyster Company)[https://www.bombazineoyster.com/about-us], in Brunsiwck, Maine, October 2024.](images/boat_grundens1.jpeg){#fig-boat-grundens width=60% fig-align="center"}
+
+
 # Research Question
 
 **Based on Sea Surface Temperature (SST) and ocean floor bathymetry, which Exclusive Economic Zones (EEZ) off the US West Coast are the most suitable aquaculture sites?**
