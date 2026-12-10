@@ -18,7 +18,7 @@ execute:
 
 *This blog post was written for a general audience who may not have geospatial wrangling experience.*
 
-![Myself working for (Bombazine Oyster Company)\[https://www.bombazineoyster.com/about-us\], in Brunsiwck, Maine, October 2024.](images/boat_grundens1.jpeg){#fig-boat-grundens width="60%" fig-align="center"}
+![Myself working for (Bombazine Oyster Company)\[https://www.bombazineoyster.com/about-us\], in Brunsiwck, Maine, October 2024.](images/boat_grundens1.jpeg){#fig-boat-grundens fig-align="center" width="60%"}
 
 # Research Question
 
@@ -54,7 +54,7 @@ GEBCO is a non-profit organization that operates under the International Hydrogr
 
 ### Initial Data Cleaning and Wrangling
 
-To analyze our time series (2008-2012), I first create a raster composite of the five annual SST rasters and store it as a `SpatRaster`. This allows me to apply computation to the raster composite as a whole in the following code. Before moving forward, I check that all the geodataframe's coordinate reference systems (CRSs) match. This is critical to ensure that spatial operations like `crop()` and `resample()` are applied to the intended geometries. Once the CRSs match, I apply mean() to the SST rasters to find the average SST across time in Celsius. I then use the averaged SST raster to crop and resample the depth raster to the appropriate extent and resolution.
+To analyze our time series (2008-2012), I first create a raster composite of the five annual SST rasters and store it as a `SpatRaster`. This allows me to apply computation to the raster composite as a whole in the following code. Before moving forward, I check that all the geodataframe's coordinate reference systems (CRSs) match. This is critical to ensure that spatial operations like `crop()` and `resample()` are applied to the intended geometries. Once the CRSs match, I apply `mean()` to the SST rasters to find the average SST across time in Celsius. I then use the averaged SST raster to crop and resample the depth raster to the appropriate extent and resolution.
 
 ```{r}
 # Load libraries
