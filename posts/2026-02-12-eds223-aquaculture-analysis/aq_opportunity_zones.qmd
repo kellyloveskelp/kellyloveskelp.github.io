@@ -18,8 +18,7 @@ execute:
 
 *This blog post was written for a general audience who may not have geospatial wrangling experience.*
 
-![Myself working for (Bombazine Oyster Company)[https://www.bombazineoyster.com/about-us], in Brunsiwck, Maine, October 2024.](images/boat_grundens1.jpeg){#fig-boat-grundens width=60% fig-align="center"}
-
+![Myself working for (Bombazine Oyster Company)\[https://www.bombazineoyster.com/about-us\], in Brunsiwck, Maine, October 2024.](images/boat_grundens1.jpeg){#fig-boat-grundens width="60%" fig-align="center"}
 
 # Research Question
 
@@ -39,7 +38,7 @@ NOAA's Coral Reef Watch (CRW) team developed the daily global 5km Sea Surface Te
 
 #### General Bathymetric Chart of the Oceans (GEBCO)
 
-GEBCO is a non-profit organization that operates under the International Hydrographic Organization(IHO) and the Intergovernmental Oceanographic Commission (IOC) of UNESCO and aims to produce free, open-source seabed data and information on the world's oceans. In this analysis, I use GEBCO’s arc-second interval grid[^3]. This data can he found [here](https://www.gebco.net/data-products/gridded-bathymetry-data#area).
+GEBCO is a non-profit organization that operates under the International Hydrographic Organization(IHO) and the Intergovernmental Oceanographic Commission (IOC) of UNESCO and aims to produce free, open-source seabed data and information on the world's oceans. In this analysis, I use GEBCO’s arc-second interval grid\[\^3\]. This data can he found [here](https://www.gebco.net/data-products/gridded-bathymetry-data#area).
 
 ## Data Analysis
 
@@ -53,7 +52,7 @@ GEBCO is a non-profit organization that operates under the International Hydrogr
 
 - Visualize the total aquaculture opportunity area in each EEZ for specific species in the [Aquaculture Species of Interest] Section
 
-#### Inital Data Cleaning and Wrangling
+### Initial Data Cleaning and Wrangling
 
 To analyze our time series (2008-2012), I first create a raster composite of the five annual SST rasters and store it as a `SpatRaster`. This allows me to apply computation to the raster composite as a whole in the following code. Before moving forward, I check that all the geodataframe's coordinate reference systems (CRSs) match. This is critical to ensure that spatial operations like `crop()` and `resample()` are applied to the intended geometries. Once the CRSs match, I apply mean() to the SST rasters to find the average SST across time in Celsius. I then use the averaged SST raster to crop and resample the depth raster to the appropriate extent and resolution.
 
@@ -88,7 +87,6 @@ sst_stack <- rast(sst_rasters) |>
 
 # Check CRS's !
 if((st_crs(crs(depth)) == st_crs(crs(sst_stack))) & (st_crs(crs(depth)) == st_crs(crs(eez))) & (st_crs(crs(eez)) == st_crs(crs(sst_stack)))){
-    print("CRS's match!")
   }else{
     print("CRS's DO NOT match!")
     st_crs(crs(eez))$epsg
@@ -107,7 +105,7 @@ depth_crop_resamp <- depth |>
     resample(avg_sst, method = "bilinear")
 ```
 
-## Aquaculture Reclassification, Masking, and Mapping Function
+### Aquaculture Reclassification, Masking, and Mapping Function
 
 The aquaculture reclassification, masking, and mapping function assigns minimum and maximum temperature and depth parameters to the SST and depth rasters via a reclassification matrix. Suitable aquaculture zones for the species of interest are then captured where both SST and depth values fall within minimum and maximum parameters. Finally, I mask these suitability zones with the West Coast EEZs to determine the total suitable area per EEZ and create a map visualization.
 
@@ -223,6 +221,8 @@ In contrast, the rest of the West Coast ranks low in Olympia oyster aquaculture 
 
 ### GitHub Link
 
+[https://kellyloveskelp.github.io](https://kellyloveskelp.github.io/posts/2026-02-12-eds223-aquaculture-analysis/aq_opportunity_zones.html)
+
 ## References
 
 \[\^1\]: Hall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M. & O’Keefe, M. Blue Frontiers: Managing the Environmental Costs of Aquaculture (The WorldFish Center, Penang, Malaysia, 2011).(https://eds-223-geospatial.github.io/assignments/HW3.html#fnref1)
@@ -235,4 +235,4 @@ In contrast, the rest of the West Coast ranks low in Olympia oyster aquaculture 
 
 \[\^6\]: <https://restorationfund.org/programs/olympiaoysters/>
 
-\[\7\]: https://restorationfund.org/programs/olympiaoysters/ 
+\[\\7\]: https://restorationfund.org/programs/olympiaoysters/
