@@ -18,7 +18,7 @@ execute:
 
 *This blog post was written for a general audience who may not have geospatial wrangling experience.*
 
-![Myself working for (Bombazine Oyster Company)\[https://www.bombazineoyster.com/about-us\], in Brunsiwck, Maine, October 2024.](images/boat_grundens1.jpeg){#fig-boat-grundens fig-align="center" width="60%"}
+![Myself working for [Bombazine Oyster Company](https://www.bombazineoyster.com/about-us\), in Brunsiwck, Maine, October 2024.](images/boat_grundens1.jpeg){#fig-boat-grundens fig-align="center" width="60%"}
 
 # Research Question
 
@@ -28,7 +28,7 @@ execute:
 
 As global wild fish populations decline due to overfishing and habitat loss, aquaculture presents an opportunity to provide marine protein for a growing human population\[\^2\]. In 2023, the USDA National Agricultural Statistics Service (NASS) counted 3,453 aquaculture farms in the United States, generating \$1.908 billion in product sales\[\^7\]. However, most of these farms are found along the Southeastern coast of the US, leaving untapped potential along the US West Coast.
 
-The aquaculture industry can not only provide a source of sustainble seafood, but it can also provide jobs for those who want to work on the water. In the State of Maine alone, and the total number of jobs in the sector increased by 60% from 2014 to 2023 and now suports well over 1,720 roles. From Spring 2024 through Summer 2025, I worked as an oyster farmer through the (Maine Aquaculture Apprenticeship Program)\[https://maineaqua.org/apprenticeship/\], geared at training the next generation of water people to farm the sea. My experience in this program heavily informed the following analysis.
+The aquaculture industry can not only provide a source of sustainble seafood, but it can also provide jobs for those who want to work on the water. In the State of Maine alone, and the total number of jobs in the sector increased by 60% from 2014 to 2023 and now suports well over 1,720 roles. From Spring 2024 through Summer 2025, I worked as an oyster farmer through the [Maine Aquaculture Apprenticeship Program](https://maineaqua.org/apprenticeship/\), geared at training the next generation of water people to farm the sea. My experience in this program heavily informed the following analysis.
 
 ## About the Data
 
@@ -225,14 +225,14 @@ In contrast, the rest of the West Coast ranks low in Olympia oyster aquaculture 
 
 ## References
 
-\[\^1\]: Hall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M. & O’Keefe, M. Blue Frontiers: Managing the Environmental Costs of Aquaculture (The WorldFish Center, Penang, Malaysia, 2011).(https://eds-223-geospatial.github.io/assignments/HW3.html#fnref1)
+\[\^1\]: [Hall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M. & O’Keefe, M. Blue Frontiers: Managing the Environmental Costs of Aquaculture (The WorldFish Center, Penang, Malaysia, 2011).](https://eds-223-geospatial.github.io/assignments/HW3.html#fnref1)
 
-\[\^2\]: Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., & Halpern, B. S. Mapping the global potential for marine aquaculture. *Nature Ecology & Evolution*, 1, 1317-1324 (2017).[↩︎](https://eds-223-geospatial.github.io/assignments/HW3.html#fnref2)
+\[\^2\]: [Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., & Halpern, B. S. Mapping the global potential for marine aquaculture. *Nature Ecology & Evolution*, 1, 1317-1324 (2017).](https://eds-223-geospatial.github.io/assignments/HW3.html#fnref2)
 
-\[\^3\]: GEBCO Compilation Group (2022) GEBCO_2022 Grid (doi:10.5285/e0f0bb80-ab44-2739-e053-6c86abc0289c).(https://eds-223-geospatial.github.io/assignments/HW3.html#fnref3)
+\[\^3\]: [GEBCO Compilation Group (2022) GEBCO_2022 Grid](https://eds-223-geospatial.github.io/assignments/HW3.html#fnref3)
 
-\[\^4\]: (NOAA Coral Reef Watch. Daily Global 5km Satellite Sea Surface Temperature Anomaly. Version 3.1. (August 1, 2018).)\[https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php\]
+\[\^4\]: [NOAA Coral Reef Watch. Daily Global 5km Satellite Sea Surface Temperature Anomaly. Version 3.1. (August 1, 2018).](https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php\)
 
 \[\^6\]: <https://restorationfund.org/programs/olympiaoysters/>
 
-\[\\7\]: https://restorationfund.org/programs/olympiaoysters/
+\[\\7\]: https://www.ers.usda.gov/topics/animal-products/aquaculture 
