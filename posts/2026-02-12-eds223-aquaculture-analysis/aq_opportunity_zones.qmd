@@ -31,11 +31,11 @@ As global wild fish populations decline due to overfishing and habitat loss, aqu
 [^1]: [Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., & Halpern, B. S. Mapping the global potential for marine aquaculture. *Nature Ecology & Evolution*, 1, 1317-1324 (2017).](https://eds-223-geospatial.github.io/assignments/HW3.html#fnref2)
 [^2]: [U.S. Department of Agriculture, Economic Research Service. (2026, September 24). Aquaculture.](https://www.ers.usda.gov/topics/animal-products/aquaculture)
 
-The aquaculture industry can not only provide a source of sustainable seafood but also jobs for those who want to work on the water. In Maine alone, the sector's total jobs increased by 60% from 2014 to 2023 and now supports well over 1,720 roles.[^3] From Spring 2024 through Summer 2025, I worked as an oyster farmer through the [Maine Aquaculture Apprenticeship Program](https://maineaqua.org/apprenticeship/), geared toward training the next generation of water people to farm the sea. My experience in this program heavily informed the following analysis.
+The aquaculture industry can not only provide a source of sustainable seafood but also careers for those who want to work on the water. In Maine alone, the sector's total jobs increased by 60% from 2014 to 2023 and now supports well over 1,720 roles.[^3] From Spring 2024 through Summer 2025, I worked as an oyster farmer through the [Maine Aquaculture Apprenticeship Program](https://maineaqua.org/apprenticeship/), geared toward training a labor force to meet the increasing demand of aquaculture in the state. My experience in this program heavily informed the following analysis.
 
 [^3]: [Maine Aquaculture Apprenticeship Program. (n.d.). Retrieved December 11, 2026](https://maineaqua.org/apprenticeship/)
 
-Given the potential for aquaculture to provide both sustainable food and create jobs, I wanted to explore which areas off the US West Coast are most suitable for aquaculture operations. To do this, I used satellite data to analyze sea surface temperature (SST) and bathymetry (ocean floor depth) to identify potential aquaculture opportunity zones.
+Given the potential for aquaculture to provide both sustainable food and create jobs, I wanted to explore which areas off the US West Coast are most suitable to implement aquaculture operations. To do this, I used satellite data to analyze sea surface temperature (SST) and bathymetry (ocean floor depth) and identified potential aquaculture opportunity zones.
 
 ## About the Data
 
@@ -53,8 +53,8 @@ GEBCO is a non-profit organization that operates under the International Hydrogr
 
 #### Exclusive Economic Zones (EEZ)
 
-EEZs are maritime zones extending 200 nautical miles from a country's coast, where the country has special rights regarding the exploration and use of marine resources. In this analysis, I use West Coast Region EEZ data from the [Marine Regions](https://www.marineregions.org/) database, which is a free and open-source geospatial dataset.
-pwd
+EEZs are maritime zones extending 200 nautical miles from a country's coast, where the country has special rights regarding the exploration and use of marine resources. In this analysis, I use West Coast Region EEZ data, `eez`, from the [Marine Regions](https://www.marineregions.org/) database, which is a free and open-source geospatial dataset.
+
 ## Data Analysis
 
 **Technical Highlights**
@@ -248,9 +248,9 @@ aq_opportunity_zones(species = "Olympia Oyster", sst_min = 6, sst_max = 20, dept
 
 #### Analysis
 
-The Washington State EEZ appears to be a highly suitable opportunity zone for Olympia oyster aquaculture, ringing true to the oyster's namesake. With over 5,000 kilometers of area within the Olympia oyster's low SST and shallow-depth suitability ranges, Washington is an ideal site for future aquaculture operations. As of 2025, restoration groups successfully out-planted over 30 million Olympia oysters to 150 acres of near-shore waters in Puget Sound.[^3] With natural populations in place, we can lay the gastronomic groundwork to reintroduce this native oyster to our dinner plates.
+The Washington State EEZ appears to be a highly suitable opportunity zone for Olympia oyster aquaculture, ringing true to the oyster's namesake. With over 5,000 kilometers of area within the Olympia oyster's low SST and shallow-depth suitability ranges, Washington is an ideal site for future aquaculture operations. As of 2025, restoration groups successfully out-planted over 30 million Olympia oysters to 150 acres of near-shore waters in Puget Sound.[^6] With natural populations in place, we can lay the gastronomic groundwork to reintroduce this native oyster to our dinner plates.
 
-[^3]: Puget Sound Restoration Fund. (n.d.). [Olympia oyster restoration. Retrieved December 11, 2026](https://restorationfund.org/programs/olympiaoysters/)
+[^6]: Puget Sound Restoration Fund. (n.d.). [Olympia oyster restoration. Retrieved December 11, 2026](https://restorationfund.org/programs/olympiaoysters/)
 
 In contrast, the rest of the West Coast ranks low in Olympia oyster aquaculture suitability, likely due to higher SST during warm summer months and a lack of shallow near-shore waters. Farming the Pacific oyster, a shellfish native to Japan, is more common in these areas due to the species wider temperature and depth tolerances.
 
