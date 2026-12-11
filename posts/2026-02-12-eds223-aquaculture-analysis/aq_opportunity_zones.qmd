@@ -1,11 +1,11 @@
 ---
 title: "Aquaculture Opportunity Zones off the US West Coast"
 subtitle: "Site selection using sea surface temperature, bathymetry, and Exclusive Economic Zone data"
-date: 12-01-2026
+date: 12-12-2026
 categories: [MEDS, Quarto, R, Geospatial] 
 citation: 
     url: https://kellyloveskelp.github.io/post/2026-01-11-meds-update/
-image: ../images/kelp-repo-teal-beige.png
+image: /images/kelp-repo-teal-beige.png
 draft: false
 format:
     html:
@@ -53,7 +53,7 @@ GEBCO is a non-profit organization that operates under the International Hydrogr
 
 - Crop and resample the depth raster to match the extent and resolution of the SST raster
 
-- Design and apply a reclassification function to set minimum and maximum temperature and depth thresholds for specific species
+- Design and apply a reclassification function and set minimum and maximum temperature and depth thresholds to find suitable habitat for specific species
 
 - Visualize the total aquaculture opportunity area in each EEZ for specific species in the [Aquaculture Species of Interest] Section
 
@@ -115,6 +115,8 @@ depth_crop_resamp <- depth |>
 The aquaculture reclassification, masking, and mapping function assigns minimum and maximum temperature and depth parameters to the SST and depth rasters via a reclassification matrix. Suitable aquaculture zones for the species of interest are then captured where both SST and depth values fall within minimum and maximum parameters. Finally, I mask these suitability zones with the West Coast EEZs to determine the total suitable area per EEZ and create a map visualization.
 
 ```{r}
+#| results: asis
+
 aq_opportunity_zones <- function(species, sst_min, sst_max, depth_min, depth_max){
 
     # SST Reclassification Matrix
@@ -158,11 +160,16 @@ aq_opportunity_zones <- function(species, sst_min, sst_max, depth_min, depth_max
     # Display oppotunity_zones in easy-to-read table
     kable_table <- opportunity_zones |> 
         st_drop_geometry() |> 
+        arrange(desc(area)) |> 
         kable(
         digits = 3, 
         col.names = c("Region", "Area (km^2)"),
         caption = paste("Opportunity Area by Region for", species, "Aquaculture") 
-        )
+        ) |> 
+    kable_styling(
+      bootstrap_options = c("striped", "hover", "condensed"),
+      full_width = FALSE
+    )
 
     ## Plot !
     opportunity_map <- tm_basemap("Esri.OceanBasemap") +
@@ -179,10 +186,9 @@ aq_opportunity_zones <- function(species, sst_min, sst_max, depth_min, depth_max
         tm_title(text = paste("Opportunity Zones for", species, "Aquaculture \nalong the US West Coast"),
                 size = 1,
                 position = tm_pos_out('center', 'top')) +
-        tm_labels(text = 'rgn', size = 0.5, fontface = 'bold', position = 'center')
-
-    print(kable_table)
-    opportunity_map
+        tm_labels(text = 'rgn', size = 0.8, fontface = 'bold', position = 'center')
+    
+    list(table = kable_table, map =opportunity_map)
 }
 ```
 
@@ -203,7 +209,13 @@ aq_opportunity_zones <- function(species, sst_min, sst_max, depth_min, depth_max
 ### Generic Oyster Results
 
 ```{r}
-aq_opportunity_zones(species = "Generic Oyster", sst_min = 11, sst_max = 30, depth_min = -70, depth_max = 0)
+#| code-fold: false
+#| fig-width: 8
+#| fig-height: 8
+# Renders the table
+aq_opportunity_zones(species = "Generic Oyster", sst_min = 11, sst_max = 30, depth_min = -70, depth_max = 0)$table
+# Renders the map
+aq_opportunity_zones(species = "Generic Oyster", sst_min = 11, sst_max = 30, depth_min = -70, depth_max = 0)$map
 ```
 
 #### Analysis
@@ -215,7 +227,13 @@ In contrast, Northern California and Oregon EEZs rank low in suitability, likely
 ### Olympia Oyster Results
 
 ```{r}
-aq_opportunity_zones(species = "Olympia Oyster", sst_min = 6, sst_max = 20, depth_min = -50, depth_max = 0)
+#| code-fold: false
+#| fig-width: 8
+#| fig-height: 8
+# Renders the table
+aq_opportunity_zones(species = "Olympia Oyster", sst_min = 6, sst_max = 20, depth_min = -50, depth_max = 0)$table
+# Renders the map
+aq_opportunity_zones(species = "Olympia Oyster", sst_min = 6, sst_max = 20, depth_min = -50, depth_max = 0)$map
 ```
 
 #### Analysis
@@ -223,6 +241,10 @@ aq_opportunity_zones(species = "Olympia Oyster", sst_min = 6, sst_max = 20, dept
 The Washington State EEZ appears to be a highly suitable opportunity zone for Olympia oyster aquaculture, ringing true to the oyster's namesake. With over 5,000 kilometers of area within the Olympia oyster's low SST and shallow-depth suitability ranges, Washington is an ideal site for future aquaculture operations. As of 2025, restoration groups successfully out-planted over 30 million Olympia oysters to 150 acres of near-shore waters in Puget Sound.[^5] With natural populations in place, we can lay the gastronomic groundwork to reintroduce this native oyster to our dinner plates.
 
 In contrast, the rest of the West Coast ranks low in Olympia oyster aquaculture suitability, likely due to higher SST during warm summer months and a lack of shallow near-shore waters. Farming the Pacific oyster, a shellfish native to Japan, is more common in these areas due to the species wider temperature and depth tolerances.
+
+## Conclusion
+
+
 
 ### GitHub Link
 

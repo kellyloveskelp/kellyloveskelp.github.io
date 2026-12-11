@@ -112,6 +112,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<script src="../../site_libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="../../site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="../../styles.css">
@@ -224,6 +226,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#generic-oyster-results" id="toc-generic-oyster-results" class="nav-link" data-scroll-target="#generic-oyster-results">Generic Oyster Results</a></li>
   <li><a href="#olympia-oyster-results" id="toc-olympia-oyster-results" class="nav-link" data-scroll-target="#olympia-oyster-results">Olympia Oyster Results</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a>
+  <ul class="collapse">
   <li><a href="#github-link" id="toc-github-link" class="nav-link" data-scroll-target="#github-link">GitHub Link</a></li>
   </ul></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
@@ -239,13 +244,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><em>This blog post was written for a general audience who may not have geospatial wrangling experience.</em></p>
-<div id="fig-boat-grundens" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<div id="fig-chart" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Alt text for screen readers">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-boat-grundens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/boat_grundens1.jpeg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%">
+<div aria-describedby="fig-chart-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../images/boat_grundens1.jpeg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Alt text for screen readers">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boat-grundens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Myself working for [Bombazine Oyster Company](https://www.bombazineoyster.com/about-us), in Brunsiwck, Maine, October 2024.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-chart-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Working for Bombazine Oyster Company in Brunswick, Maine, October 2024.
 </figcaption>
 </figure>
 </div>
@@ -254,18 +259,21 @@ Figure&nbsp;1: Myself working for [Bombazine Oyster Company](https://www.bombazi
 <p><strong>Based on Sea Surface Temperature (SST) and ocean floor bathymetry, which Exclusive Economic Zones (EEZ) off the US West Coast are the most suitable aquaculture sites?</strong></p>
 <section id="introduction-to-aquaculture" class="level2">
 <h2 class="anchored" data-anchor-id="introduction-to-aquaculture">Introduction to Aquaculture</h2>
-<p>As global wild fish populations decline due to overfishing and habitat loss, aquaculture presents an opportunity to provide marine protein for a growing human population[^2]. In 2023, the USDA National Agricultural Statistics Service (NASS) counted 3,453 aquaculture farms in the United States, generating $1.908 billion in product sales[^7]. However, most of these farms are found along the Southeastern coast of the US, leaving untapped potential along the US West Coast.</p>
-<p>The aquaculture industry can not only provide a source of sustainble seafood, but it can also provide jobs for those who want to work on the water. In the State of Maine alone, and the total number of jobs in the sector increased by 60% from 2014 to 2023 and now suports well over 1,720 roles. From Spring 2024 through Summer 2025, I worked as an oyster farmer through the [Maine Aquaculture Apprenticeship Program](https://maineaqua.org/apprenticeship/), geared at training the next generation of water people to farm the sea. My experience in this program heavily informed the following analysis.</p>
+<p>As global wild fish populations decline due to overfishing and habitat loss, aquaculture presents an opportunity to provide marine protein for a growing human population.[2] In 2023, the USDA National Agricultural Statistics Service (NASS) counted 3,453 aquaculture farms in the United States, generating $1.908 billion in product sales.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> However, most of these farms are found along the Southeastern coast of the US, leaving untapped potential along the US West Coast.</p>
+<p>The aquaculture industry can not only provide a source of sustainable seafood but also jobs for those who want to work on the water. In Maine alone, the sector’s total jobs increased by 60% from 2014 to 2023 and now supports well over 1,720 roles. From Spring 2024 through Summer 2025, I worked as an oyster farmer through the <a href="https://maineaqua.org/apprenticeship/">Maine Aquaculture Apprenticeship Program</a>, geared toward training the next generation of water people to farm the sea. My experience in this program heavily informed the following analysis.</p>
 </section>
 <section id="about-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="about-the-data">About the Data</h2>
 <section id="daily-global-5km-satellite-sea-surface-temperature-anomaly" class="level4">
 <h4 class="anchored" data-anchor-id="daily-global-5km-satellite-sea-surface-temperature-anomaly">Daily Global 5km Satellite Sea Surface Temperature Anomaly</h4>
-<p>NOAA’s Coral Reef Watch (CRW) team developed the daily global 5km Sea Surface Temperature (SST) Anomaly product from a suite of NOAA/NASA satellite data to calculate the difference between today’s SST and the long-term average[^4]. In this analysis, I will use five rasters derived from this dataset, containing the annual SST from years 2008-2012. This data can be found <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php">here</a>.</p>
+<p>NOAA’s Coral Reef Watch (CRW) team developed the daily global 5km Sea Surface Temperature (SST) Anomaly product from a suite of NOAA/NASA satellite data to calculate the difference between today’s SST and the long-term average.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> In this analysis, I will use five rasters from this dataset, containing annual SST for 2008-2012. This data can be found <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php">here</a>.</p>
 </section>
 <section id="general-bathymetric-chart-of-the-oceans-gebco" class="level4">
 <h4 class="anchored" data-anchor-id="general-bathymetric-chart-of-the-oceans-gebco">General Bathymetric Chart of the Oceans (GEBCO)</h4>
 <p>GEBCO is a non-profit organization that operates under the International Hydrographic Organization(IHO) and the Intergovernmental Oceanographic Commission (IOC) of UNESCO and aims to produce free, open-source seabed data and information on the world’s oceans. In this analysis, I use GEBCO’s arc-second interval grid[^3]. This data can he found <a href="https://www.gebco.net/data-products/gridded-bathymetry-data#area">here</a>.</p>
+</section>
+<section id="exclusive-economic-zones-eez" class="level4">
+<h4 class="anchored" data-anchor-id="exclusive-economic-zones-eez">Exclusive Economic Zones (EEZ)</h4>
 </section>
 </section>
 <section id="data-analysis" class="level2">
@@ -274,12 +282,12 @@ Figure&nbsp;1: Myself working for [Bombazine Oyster Company](https://www.bombazi
 <ul>
 <li><p>Stack SST rasters into a <code>SpatRaster</code> object and compute the average SST across rasters</p></li>
 <li><p>Crop and resample the depth raster to match the extent and resolution of the SST raster</p></li>
-<li><p>Design and apply a reclassification function to set minimum and maximum temperature and depth thresholds for specific species</p></li>
+<li><p>Design and apply a reclassification function and set minimum and maximum temperature and depth thresholds to find suitable habitat for specific species</p></li>
 <li><p>Visualize the total aquaculture opportunity area in each EEZ for specific species in the <a href="#aquaculture-species-of-interest">Aquaculture Species of Interest</a> Section</p></li>
 </ul>
 <section id="initial-data-cleaning-and-wrangling" class="level3">
 <h3 class="anchored" data-anchor-id="initial-data-cleaning-and-wrangling">Initial Data Cleaning and Wrangling</h3>
-<p>To analyze our time series (2008-2012), I first create a raster composite of the five annual SST rasters and store it as a <code>SpatRaster</code>. This allows me to apply computation to the raster composite as a whole in the following code. Before moving forward, I check that all the geodataframe’s coordinate reference systems (CRSs) match. This is critical to ensure that spatial operations like <code>crop()</code> and <code>resample()</code> are applied to the intended geometries. Once the CRSs match, I apply <code>mean()</code> to the SST rasters to find the average SST across time in Celsius. I then use the averaged SST raster to crop and resample the depth raster to the appropriate extent and resolution.</p>
+<p>To analyze our time series (2008-2012), I first create a raster composite of the five annual SST rasters and store it as a <code>SpatRaster</code>. This allows me to apply computation to the raster composite as a whole in the following code. Before moving forward, I check that all the geodataframe’s coordinate reference systems (CRS’s) match. This is critical to ensure that spatial operations like <code>crop()</code> and <code>resample()</code> are applied to the intended geometries. Once the CRSs match, I apply <code>mean()</code> to the SST rasters to find the average SST across time in Celsius. I then use the averaged SST raster to crop and resample the depth raster to the appropriate extent and resolution.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -352,7 +360,6 @@ Geodetic CRS:  WGS 84</code></pre>
 <section id="aquaculture-reclassification-masking-and-mapping-function" class="level3">
 <h3 class="anchored" data-anchor-id="aquaculture-reclassification-masking-and-mapping-function">Aquaculture Reclassification, Masking, and Mapping Function</h3>
 <p>The aquaculture reclassification, masking, and mapping function assigns minimum and maximum temperature and depth parameters to the SST and depth rasters via a reclassification matrix. Suitable aquaculture zones for the species of interest are then captured where both SST and depth values fall within minimum and maximum parameters. Finally, I mask these suitability zones with the West Coast EEZs to determine the total suitable area per EEZ and create a map visualization.</p>
-<div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>aq_opportunity_zones <span class="ot">&lt;-</span> <span class="cf">function</span>(species, sst_min, sst_max, depth_min, depth_max){</span>
@@ -402,30 +409,32 @@ Geodetic CRS:  WGS 84</code></pre>
 <span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>        <span class="at">digits =</span> <span class="dv">3</span>, </span>
 <span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>        <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Region"</span>, <span class="st">"Area (km^2)"</span>),</span>
 <span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a>        <span class="at">caption =</span> <span class="fu">paste</span>(<span class="st">"Opportunity Area by Region for"</span>, species, <span class="st">"Aquaculture"</span>) </span>
-<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>    <span class="do">## Plot !</span></span>
-<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>    opportunity_map <span class="ot">&lt;-</span> <span class="fu">tm_basemap</span>(<span class="st">"Esri.OceanBasemap"</span>) <span class="sc">+</span></span>
-<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_shape</span>(opportunity_zones) <span class="sc">+</span></span>
-<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_options</span>(<span class="at">component.autoscale =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Map exclusive economic zones by suitable area                     </span></span>
-<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">'area'</span>, <span class="at">lwd =</span> <span class="fl">0.7</span>, <span class="at">fill_alpha =</span> <span class="fl">0.6</span>,</span>
-<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>                <span class="at">fill.scale =</span> <span class="fu">tm_scale_continuous</span>(<span class="at">values =</span> <span class="st">'brewer.yl_or_rd'</span>),</span>
-<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a>                <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"Optimal Area (km^2)"</span>,</span>
-<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a>                                        <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">'left'</span>))) <span class="sc">+</span></span>
-<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'left'</span>, <span class="st">'bottom'</span>), <span class="co"># Add compass</span></span>
-<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a>                    <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'left'</span>, <span class="st">'bottom'</span>)) <span class="sc">+</span> <span class="co"># Add scalebar</span></span>
-<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_title</span>(<span class="at">text =</span> <span class="fu">paste</span>(<span class="st">"Opportunity Zones for"</span>, species, <span class="st">"Aquaculture </span><span class="sc">\n</span><span class="st">along the US West Coast"</span>),</span>
-<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>                <span class="at">size =</span> <span class="dv">1</span>,</span>
-<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a>                <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">'center'</span>, <span class="st">'top'</span>)) <span class="sc">+</span></span>
-<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_labels</span>(<span class="at">text =</span> <span class="st">'rgn'</span>, <span class="at">size =</span> <span class="fl">0.5</span>, <span class="at">fontface =</span> <span class="st">'bold'</span>, <span class="at">position =</span> <span class="st">'center'</span>)</span>
-<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(kable_table)</span>
-<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a>    opportunity_map</span>
-<span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a>        ) <span class="sc">|&gt;</span> </span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">kable_styling</span>(</span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>      <span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>, <span class="st">"condensed"</span>),</span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>      <span class="at">full_width =</span> <span class="cn">FALSE</span></span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>    <span class="do">## Plot !</span></span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>    opportunity_map <span class="ot">&lt;-</span> <span class="fu">tm_basemap</span>(<span class="st">"Esri.OceanBasemap"</span>) <span class="sc">+</span></span>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_shape</span>(opportunity_zones) <span class="sc">+</span></span>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_options</span>(<span class="at">component.autoscale =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Map exclusive economic zones by suitable area                     </span></span>
+<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">'area'</span>, <span class="at">lwd =</span> <span class="fl">0.7</span>, <span class="at">fill_alpha =</span> <span class="fl">0.6</span>,</span>
+<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a>                <span class="at">fill.scale =</span> <span class="fu">tm_scale_continuous</span>(<span class="at">values =</span> <span class="st">'brewer.yl_or_rd'</span>),</span>
+<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a>                <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"Optimal Area (km^2)"</span>,</span>
+<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>                                        <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">'left'</span>))) <span class="sc">+</span></span>
+<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'left'</span>, <span class="st">'bottom'</span>), <span class="co"># Add compass</span></span>
+<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a>                    <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'left'</span>, <span class="st">'bottom'</span>)) <span class="sc">+</span> <span class="co"># Add scalebar</span></span>
+<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_title</span>(<span class="at">text =</span> <span class="fu">paste</span>(<span class="st">"Opportunity Zones for"</span>, species, <span class="st">"Aquaculture </span><span class="sc">\n</span><span class="st">along the US West Coast"</span>),</span>
+<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a>                <span class="at">size =</span> <span class="dv">1</span>,</span>
+<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a>                <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">'center'</span>, <span class="st">'top'</span>)) <span class="sc">+</span></span>
+<span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a>        <span class="fu">tm_labels</span>(<span class="at">text =</span> <span class="st">'rgn'</span>, <span class="at">size =</span> <span class="fl">0.5</span>, <span class="at">fontface =</span> <span class="st">'bold'</span>, <span class="at">position =</span> <span class="st">'center'</span>)</span>
+<span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="at">table =</span> kable_table, <span class="at">map =</span>opportunity_map)</span>
+<span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-</div>
 </section>
 </section>
 <section id="aquaculture-species-of-interest" class="level2">
@@ -444,23 +453,43 @@ Geodetic CRS:  WGS 84</code></pre>
 <section id="generic-oyster-results" class="level3">
 <h3 class="anchored" data-anchor-id="generic-oyster-results">Generic Oyster Results</h3>
 <div class="cell">
-<details class="code-fold">
-<summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">aq_opportunity_zones</span>(<span class="at">species =</span> <span class="st">"Generic Oyster"</span>, <span class="at">sst_min =</span> <span class="dv">11</span>, <span class="at">sst_max =</span> <span class="dv">30</span>, <span class="at">depth_min =</span> <span class="sc">-</span><span class="dv">70</span>, <span class="at">depth_max =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-
-Table: Opportunity Area by Region for Generic Oyster Aquaculture
-
-|Region              | Area (km^2)|
-|:-------------------|-----------:|
-|Central California  |    4389.616|
-|Northern California |     340.341|
-|Southern California |    3347.799|
-|Oregon              |    1380.640|
-|Washington          |    3062.592|</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Renders the table</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">aq_opportunity_zones</span>(<span class="at">species =</span> <span class="st">"Generic Oyster"</span>, <span class="at">sst_min =</span> <span class="dv">11</span>, <span class="at">sst_max =</span> <span class="dv">30</span>, <span class="at">depth_min =</span> <span class="sc">-</span><span class="dv">70</span>, <span class="at">depth_max =</span> <span class="dv">0</span>)<span class="sc">$</span>table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<caption>Opportunity Area by Region for Generic Oyster Aquaculture</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Region</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Area (km^2)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Central California</td>
+<td style="text-align: right;">4389.616</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Northern California</td>
+<td style="text-align: right;">340.341</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Southern California</td>
+<td style="text-align: right;">3347.799</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Oregon</td>
+<td style="text-align: right;">1380.640</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Washington</td>
+<td style="text-align: right;">3062.592</td>
+</tr>
+</tbody>
+</table>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Renders the map</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">aq_opportunity_zones</span>(<span class="at">species =</span> <span class="st">"Generic Oyster"</span>, <span class="at">sst_min =</span> <span class="dv">11</span>, <span class="at">sst_max =</span> <span class="dv">30</span>, <span class="at">depth_min =</span> <span class="sc">-</span><span class="dv">70</span>, <span class="at">depth_max =</span> <span class="dv">0</span>)<span class="sc">$</span>map</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -478,23 +507,43 @@ Table: Opportunity Area by Region for Generic Oyster Aquaculture
 <section id="olympia-oyster-results" class="level3">
 <h3 class="anchored" data-anchor-id="olympia-oyster-results">Olympia Oyster Results</h3>
 <div class="cell">
-<details class="code-fold">
-<summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">aq_opportunity_zones</span>(<span class="at">species =</span> <span class="st">"Olympia Oyster"</span>, <span class="at">sst_min =</span> <span class="dv">6</span>, <span class="at">sst_max =</span> <span class="dv">20</span>, <span class="at">depth_min =</span> <span class="sc">-</span><span class="dv">50</span>, <span class="at">depth_max =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-
-Table: Opportunity Area by Region for Olympia Oyster Aquaculture
-
-|Region              | Area (km^2)|
-|:-------------------|-----------:|
-|Central California  |    3056.381|
-|Northern California |    2035.193|
-|Southern California |    2404.784|
-|Oregon              |    2412.066|
-|Washington          |    5472.049|</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Renders the table</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">aq_opportunity_zones</span>(<span class="at">species =</span> <span class="st">"Olympia Oyster"</span>, <span class="at">sst_min =</span> <span class="dv">6</span>, <span class="at">sst_max =</span> <span class="dv">20</span>, <span class="at">depth_min =</span> <span class="sc">-</span><span class="dv">50</span>, <span class="at">depth_max =</span> <span class="dv">0</span>)<span class="sc">$</span>table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed caption-top table-sm small">
+<caption>Opportunity Area by Region for Olympia Oyster Aquaculture</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Region</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Area (km^2)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Central California</td>
+<td style="text-align: right;">3056.381</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Northern California</td>
+<td style="text-align: right;">2035.193</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Southern California</td>
+<td style="text-align: right;">2404.784</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Oregon</td>
+<td style="text-align: right;">2412.066</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Washington</td>
+<td style="text-align: right;">5472.049</td>
+</tr>
+</tbody>
+</table>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Renders the map</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">aq_opportunity_zones</span>(<span class="at">species =</span> <span class="st">"Olympia Oyster"</span>, <span class="at">sst_min =</span> <span class="dv">6</span>, <span class="at">sst_max =</span> <span class="dv">20</span>, <span class="at">depth_min =</span> <span class="sc">-</span><span class="dv">50</span>, <span class="at">depth_max =</span> <span class="dv">0</span>)<span class="sc">$</span>map</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -505,10 +554,13 @@ Table: Opportunity Area by Region for Olympia Oyster Aquaculture
 </div>
 <section id="analysis-1" class="level4">
 <h4 class="anchored" data-anchor-id="analysis-1">Analysis</h4>
-<p>The Washington State EEZ appears to be a highly suitable opportunity zone for Olympia oyster aquaculture, ringing true to the oyster’s namesake. With over 5,000 kilometers of area within the Olympia oyster’s low SST and shallow-depth suitability ranges, Washington is an ideal site for future aquaculture operations. As of 2025, restoration groups successfully out-planted over 30 million Olympia oysters to 150 acres of near-shore waters in Puget Sound [^6]. With natural populations in place, we can lay the gastronomic groundwork to reintroduce this native oyster to our dinner plates.</p>
+<p>The Washington State EEZ appears to be a highly suitable opportunity zone for Olympia oyster aquaculture, ringing true to the oyster’s namesake. With over 5,000 kilometers of area within the Olympia oyster’s low SST and shallow-depth suitability ranges, Washington is an ideal site for future aquaculture operations. As of 2025, restoration groups successfully out-planted over 30 million Olympia oysters to 150 acres of near-shore waters in Puget Sound.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> With natural populations in place, we can lay the gastronomic groundwork to reintroduce this native oyster to our dinner plates.</p>
 <p>In contrast, the rest of the West Coast ranks low in Olympia oyster aquaculture suitability, likely due to higher SST during warm summer months and a lack of shallow near-shore waters. Farming the Pacific oyster, a shellfish native to Japan, is more common in these areas due to the species wider temperature and depth tolerances.</p>
 </section>
 </section>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
 <section id="github-link" class="level3">
 <h3 class="anchored" data-anchor-id="github-link">GitHub Link</h3>
 <p><a href="https://kellyloveskelp.github.io/posts/2026-02-12-eds223-aquaculture-analysis/aq_opportunity_zones.html">https://kellyloveskelp.github.io</a></p>
@@ -516,18 +568,23 @@ Table: Opportunity Area by Region for Olympia Oyster Aquaculture
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
-<p>[^1]: <a href="https://eds-223-geospatial.github.io/assignments/HW3.html#fnref1">Hall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M. &amp; O’Keefe, M. Blue Frontiers: Managing the Environmental Costs of Aquaculture (The WorldFish Center, Penang, Malaysia, 2011).</a></p>
-<p>[^2]: <a href="https://eds-223-geospatial.github.io/assignments/HW3.html#fnref2">Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., &amp; Halpern, B. S. Mapping the global potential for marine aquaculture. <em>Nature Ecology &amp; Evolution</em>, 1, 1317-1324 (2017).</a></p>
-<p>[^3]: <a href="https://eds-223-geospatial.github.io/assignments/HW3.html#fnref3">GEBCO Compilation Group (2022) GEBCO_2022 Grid</a></p>
-<p>[^4]: [NOAA Coral Reef Watch. Daily Global 5km Satellite Sea Surface Temperature Anomaly. Version 3.1. (August 1, 2018).](https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php)</p>
-<p>[^6]: <a href="https://restorationfund.org/programs/olympiaoysters/" class="uri">https://restorationfund.org/programs/olympiaoysters/</a></p>
-<p>[\7]: https://www.ers.usda.gov/topics/animal-products/aquaculture</p>
+<p>[1]:<a href="https://eds-223-geospatial.github.io/assignments/HW3.html#fnref1">Hall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M. &amp; O’Keefe, M. Blue Frontiers: Managing the Environmental Costs of Aquaculture (The WorldFish Center, Penang, Malaysia, 2011).</a></p>
+<p>[2]: <a href="https://eds-223-geospatial.github.io/assignments/HW3.html#fnref2">Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., &amp; Halpern, B. S. Mapping the global potential for marine aquaculture. <em>Nature Ecology &amp; Evolution</em>, 1, 1317-1324 (2017).</a></p>
+<p>[3]: <a href="https://eds-223-geospatial.github.io/assignments/HW3.html#fnref3">GEBCO Compilation Group (2022) GEBCO_2022 Grid</a></p>
 
 
 </section>
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{morgan2026,
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p><a href="https://www.ers.usda.gov/topics/animal-products/aquaculture">U.S. Department of Agriculture, Economic Research Service. (2026, September 24). Aquaculture.</a>git st<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php">NOAA Coral Reef Watch. Daily Global 5km Satellite Sea Surface Temperature Anomaly. Version 3.1. (August 1, 2018).</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Puget Sound Restoration Fund. (n.d.). <a href="https://restorationfund.org/programs/olympiaoysters/">Olympia oyster restoration. Retrieved December 11, 2026</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{morgan2026,
   author = {Morgan, Kelly},
   title = {Aquaculture {Opportunity} {Zones} Off the {US} {West}
     {Coast}},
