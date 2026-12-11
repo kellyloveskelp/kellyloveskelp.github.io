@@ -18,7 +18,7 @@ execute:
 
 *This blog post was written for a general audience who may not have geospatial wrangling experience.*
 
-![Myself working for [Bombazine Oyster Company](https://www.bombazineoyster.com/about-us\), in Brunsiwck, Maine, October 2024.](images/boat_grundens1.jpeg){#fig-boat-grundens fig-align="center" width="60%"}
+![Working for Bombazine Oyster Company in Brunswick, Maine, October 2024.](/images/boat_grundens1.jpeg){#fig-chart width=60% fig-align="center" fig-alt="Alt text for screen readers"}
 
 # Research Question
 
@@ -26,19 +26,24 @@ execute:
 
 ## Introduction to Aquaculture
 
-As global wild fish populations decline due to overfishing and habitat loss, aquaculture presents an opportunity to provide marine protein for a growing human population\[\^2\]. In 2023, the USDA National Agricultural Statistics Service (NASS) counted 3,453 aquaculture farms in the United States, generating \$1.908 billion in product sales\[\^7\]. However, most of these farms are found along the Southeastern coast of the US, leaving untapped potential along the US West Coast.
+As global wild fish populations decline due to overfishing and habitat loss, aquaculture presents an opportunity to provide marine protein for a growing human population.[2] In 2023, the USDA National Agricultural Statistics Service (NASS) counted 3,453 aquaculture farms in the United States, generating $1.908 billion in product sales.[^6] However, most of these farms are found along the Southeastern coast of the US, leaving untapped potential along the US West Coast.
 
-The aquaculture industry can not only provide a source of sustainble seafood, but it can also provide jobs for those who want to work on the water. In the State of Maine alone, and the total number of jobs in the sector increased by 60% from 2014 to 2023 and now suports well over 1,720 roles. From Spring 2024 through Summer 2025, I worked as an oyster farmer through the [Maine Aquaculture Apprenticeship Program](https://maineaqua.org/apprenticeship/\), geared at training the next generation of water people to farm the sea. My experience in this program heavily informed the following analysis.
+The aquaculture industry can not only provide a source of sustainable seafood but also jobs for those who want to work on the water. In Maine alone, the sector's total jobs increased by 60% from 2014 to 2023 and now supports well over 1,720 roles. From Spring 2024 through Summer 2025, I worked as an oyster farmer through the [Maine Aquaculture Apprenticeship Program](https://maineaqua.org/apprenticeship/), geared toward training the next generation of water people to farm the sea. My experience in this program heavily informed the following analysis.
 
 ## About the Data
 
 #### Daily Global 5km Satellite Sea Surface Temperature Anomaly
 
-NOAA's Coral Reef Watch (CRW) team developed the daily global 5km Sea Surface Temperature (SST) Anomaly product from a suite of NOAA/NASA satellite data to calculate the difference between today's SST and the long-term average\[\^4\]. In this analysis, I will use five rasters derived from this dataset, containing the annual SST from years 2008-2012. This data can be found [here](https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php).
+NOAA's Coral Reef Watch (CRW) team developed the daily global 5km Sea Surface Temperature (SST) Anomaly product from a suite of NOAA/NASA satellite data to calculate the difference between today's SST and the long-term average.[^4] In this analysis, I will use five rasters from this dataset, containing annual SST for 2008-2012. This data can be found [here](https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php).
 
 #### General Bathymetric Chart of the Oceans (GEBCO)
 
-GEBCO is a non-profit organization that operates under the International Hydrographic Organization(IHO) and the Intergovernmental Oceanographic Commission (IOC) of UNESCO and aims to produce free, open-source seabed data and information on the world's oceans. In this analysis, I use GEBCO’s arc-second interval grid\[\^3\]. This data can he found [here](https://www.gebco.net/data-products/gridded-bathymetry-data#area).
+GEBCO is a non-profit organization that operates under the International Hydrographic Organization(IHO) and the Intergovernmental Oceanographic Commission (IOC) of UNESCO and aims to produce free, open-source seabed data and information on the world's oceans. In this analysis, I use GEBCO’s arc-second interval grid[^3]. This data can he found [here](https://www.gebco.net/data-products/gridded-bathymetry-data#area).
+
+
+#### Exclusive Economic Zones (EEZ)
+
+
 
 ## Data Analysis
 
@@ -54,7 +59,7 @@ GEBCO is a non-profit organization that operates under the International Hydrogr
 
 ### Initial Data Cleaning and Wrangling
 
-To analyze our time series (2008-2012), I first create a raster composite of the five annual SST rasters and store it as a `SpatRaster`. This allows me to apply computation to the raster composite as a whole in the following code. Before moving forward, I check that all the geodataframe's coordinate reference systems (CRSs) match. This is critical to ensure that spatial operations like `crop()` and `resample()` are applied to the intended geometries. Once the CRSs match, I apply `mean()` to the SST rasters to find the average SST across time in Celsius. I then use the averaged SST raster to crop and resample the depth raster to the appropriate extent and resolution.
+To analyze our time series (2008-2012), I first create a raster composite of the five annual SST rasters and store it as a `SpatRaster`. This allows me to apply computation to the raster composite as a whole in the following code. Before moving forward, I check that all the geodataframe's coordinate reference systems (CRS's) match. This is critical to ensure that spatial operations like `crop()` and `resample()` are applied to the intended geometries. Once the CRSs match, I apply `mean()` to the SST rasters to find the average SST across time in Celsius. I then use the averaged SST raster to crop and resample the depth raster to the appropriate extent and resolution.
 
 ```{r}
 # Load libraries
@@ -215,7 +220,7 @@ aq_opportunity_zones(species = "Olympia Oyster", sst_min = 6, sst_max = 20, dept
 
 #### Analysis
 
-The Washington State EEZ appears to be a highly suitable opportunity zone for Olympia oyster aquaculture, ringing true to the oyster's namesake. With over 5,000 kilometers of area within the Olympia oyster's low SST and shallow-depth suitability ranges, Washington is an ideal site for future aquaculture operations. As of 2025, restoration groups successfully out-planted over 30 million Olympia oysters to 150 acres of near-shore waters in Puget Sound \[\^6\]. With natural populations in place, we can lay the gastronomic groundwork to reintroduce this native oyster to our dinner plates.
+The Washington State EEZ appears to be a highly suitable opportunity zone for Olympia oyster aquaculture, ringing true to the oyster's namesake. With over 5,000 kilometers of area within the Olympia oyster's low SST and shallow-depth suitability ranges, Washington is an ideal site for future aquaculture operations. As of 2025, restoration groups successfully out-planted over 30 million Olympia oysters to 150 acres of near-shore waters in Puget Sound.[^5] With natural populations in place, we can lay the gastronomic groundwork to reintroduce this native oyster to our dinner plates.
 
 In contrast, the rest of the West Coast ranks low in Olympia oyster aquaculture suitability, likely due to higher SST during warm summer months and a lack of shallow near-shore waters. Farming the Pacific oyster, a shellfish native to Japan, is more common in these areas due to the species wider temperature and depth tolerances.
 
@@ -225,14 +230,14 @@ In contrast, the rest of the West Coast ranks low in Olympia oyster aquaculture 
 
 ## References
 
-\[\^1\]: [Hall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M. & O’Keefe, M. Blue Frontiers: Managing the Environmental Costs of Aquaculture (The WorldFish Center, Penang, Malaysia, 2011).](https://eds-223-geospatial.github.io/assignments/HW3.html#fnref1)
+[1]:[Hall, S. J., Delaporte, A., Phillips, M. J., Beveridge, M. & O’Keefe, M. Blue Frontiers: Managing the Environmental Costs of Aquaculture (The WorldFish Center, Penang, Malaysia, 2011).](https://eds-223-geospatial.github.io/assignments/HW3.html#fnref1)
 
-\[\^2\]: [Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., & Halpern, B. S. Mapping the global potential for marine aquaculture. *Nature Ecology & Evolution*, 1, 1317-1324 (2017).](https://eds-223-geospatial.github.io/assignments/HW3.html#fnref2)
+[2]: [Gentry, R. R., Froehlich, H. E., Grimm, D., Kareiva, P., Parke, M., Rust, M., Gaines, S. D., & Halpern, B. S. Mapping the global potential for marine aquaculture. *Nature Ecology & Evolution*, 1, 1317-1324 (2017).](https://eds-223-geospatial.github.io/assignments/HW3.html#fnref2)
 
-\[\^3\]: [GEBCO Compilation Group (2022) GEBCO_2022 Grid](https://eds-223-geospatial.github.io/assignments/HW3.html#fnref3)
+[3]: [GEBCO Compilation Group (2022) GEBCO_2022 Grid](https://eds-223-geospatial.github.io/assignments/HW3.html#fnref3)
 
-\[\^4\]: [NOAA Coral Reef Watch. Daily Global 5km Satellite Sea Surface Temperature Anomaly. Version 3.1. (August 1, 2018).](https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php\)
+[^4]: [NOAA Coral Reef Watch. Daily Global 5km Satellite Sea Surface Temperature Anomaly. Version 3.1. (August 1, 2018).](https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php)
 
-\[\^6\]: <https://restorationfund.org/programs/olympiaoysters/>
+[^5]: Puget Sound Restoration Fund. (n.d.). [Olympia oyster restoration. Retrieved December 11, 2026](https://restorationfund.org/programs/olympiaoysters/)
 
-\[\\7\]: https://www.ers.usda.gov/topics/animal-products/aquaculture 
+[^6]: [U.S. Department of Agriculture, Economic Research Service. (2026, September 24). Aquaculture.](https://www.ers.usda.gov/topics/animal-products/aquaculture)git st
