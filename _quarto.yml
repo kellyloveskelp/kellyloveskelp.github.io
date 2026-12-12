@@ -6,7 +6,7 @@ website:
   title: "Kelly Morgan"
   navbar:
       title: false # override printing your website `title` (e.g. "Sam Csik" on line 6) in the top left corner of your navbar
-      logo: /docs/images/kelp-repo-teal-beige.png
+      logo: /images/kelp-repo-teal-beige.png
       logo-alt: "KLK Ventures, LLC"
       right:
       - href: index.qmd
